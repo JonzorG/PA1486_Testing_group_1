@@ -1,7 +1,13 @@
 Different operating systems:
+windows-latest
+ubuntu-latest
+macos-latest
 
 Different Python (but not pickle) versions:
-Compile
+3.9
+3.10
+3.11
+3.12
 
 Floating point accuracy:
 Floating point edge cases: 3.14159, 0.0 vs -0.0, float("inf") , float("-inf"), float ("nan")

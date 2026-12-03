@@ -1,0 +1,59 @@
+name: Pickle Stability & Correctness CI
+
+on: [push, pull_request]
+
+jobs:
+  generate-and-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: pip install pytest ruff
+
+      - name: Check PEP 8
+        run: ruff check .
+
+      - name: Run correctness tests
+        run: pytest tests/test_correctness.py
+
+      - name: Generate SHA-256 hashes
+        run: python src/generator.py --output results/hashes_${{ matrix.os }}_${{ matrix.python-version }}.json
+
+      - name: Upload hash results
+        uses: actions/upload-artifact@v4
+        with:
+          name: hashes-${{ matrix.os }}-${{ matrix.python-version }}
+          path: results/*.json
+
+  compare-hashes:
+    needs: generate-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pytest
+
+      - name: Download all hash artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: results
+          merge-multiple: true
+
+      - name: Compare hashes across all environments
+        run: pytest tests/test_stability.py

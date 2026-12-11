@@ -47,18 +47,23 @@ class TestStabilityCase(unittest.TestCase):
         FileWrite.write_file(self, "Stability", data, data1, data2)
 
     @parameterized.expand(
-            [
-                ("recursive", [1, 2, 3])
-            ])
+        [
+            ("recursive", [1, 2, 3])
+            # Expand with more cases.
+        ]
+        )
+    @trace("test", "test")
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures
         """
-        data = data.append(data)
+        data.append(data)
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 
         self.assertEqual(data1, data2)
+
+        FileWrite.write_file(self, "Stability", data, data1, data2)
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         if protocol is None:

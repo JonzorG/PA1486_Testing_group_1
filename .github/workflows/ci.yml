@@ -21,7 +21,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: pip install pytest ruff parameterized
+        run: pip install ruff parameterized
 
       - name: Check PEP 8
         # Remove "continue-on-error when PEP 8 is done"
@@ -30,7 +30,7 @@ jobs:
 
       - name: Run stability and correctness tests
         if: ${{ !cancelled() }}
-        run: python -m pytest tests/test_correctness.py tests/test_stability.py -v
+        run: python -m unittest tests/test_correctness.py tests/test_stability.py -v
 
       - name: Upload hash results
         if: always()

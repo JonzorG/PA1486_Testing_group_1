@@ -19,8 +19,6 @@ class TestStabilityCase(unittest.TestCase):
         """
 
         self.protocol = 4
-
-<<<<<<< Updated upstream
     
 
 
@@ -28,7 +26,6 @@ class TestStabilityCase(unittest.TestCase):
     @trace("test","test")
     def test_floating_point_stability(self):
 
-=======
     @parameterized.expand([
         ("float", math.pi),
         ("float", 0.0),
@@ -39,7 +36,6 @@ class TestStabilityCase(unittest.TestCase):
         # Expand with more cases.
     ])
     def test_float_stability(self, name, data):
->>>>>>> Stashed changes
         """
         Function that runs the stability test on pickle
         """

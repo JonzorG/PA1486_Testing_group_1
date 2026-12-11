@@ -2,6 +2,11 @@ import hashlib
 import math
 import pickle
 import unittest
+from utils.recursive_data import (
+    recursive_list,
+    recursive_dict,
+    mutual_recursion,
+)
 from utils.test_gather import FileWrite
 
 
@@ -46,18 +51,19 @@ class TestStabilityCase(unittest.TestCase):
         """Write to JSON file"""
         FileWrite.write_file(self, "Stability", data, data1, data2)
 
+
     @parameterized.expand(
-        [
-            ("recursive", [1, 2, 3])
-            # Expand with more cases.
-        ]
-        )
-    @trace("test", "test")
+            [
+                ("recursive_list", recursive_list),
+                ("recursive_dict", recursive_dict),
+                ("mutual_recursion", mutual_recursion)
+            ])
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures
         """
-        data.append(data)
+        data = data()
+
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 

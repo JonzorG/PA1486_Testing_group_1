@@ -36,7 +36,7 @@ class FileWrite():
             "Input": str(data),
             "Hash1": data1,
             "Hash2": data2,
-            "Stable": data1 == data2
+            "Passed": data1 == data2
         })
 
         with open("results.json", "w") as file:

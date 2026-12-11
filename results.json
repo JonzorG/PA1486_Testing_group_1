@@ -1,0 +1,142 @@
+[
+    {
+        "OS": "Windows",
+        "Python_version": "3.11.9",
+        "Test_type": "Correctness",
+        "Tests": [
+            {
+                "Id": 0,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Stable": true
+            },
+            {
+                "Id": 1,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Stable": true
+            },
+            {
+                "Id": 2,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Stable": true
+            },
+            {
+                "Id": 3,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Stable": true
+            },
+            {
+                "Id": 4,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Stable": true
+            },
+            {
+                "Id": 5,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Stable": true
+            },
+            {
+                "Id": 6,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Stable": true
+            },
+            {
+                "Id": 7,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Stable": true
+            },
+            {
+                "Id": 8,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Stable": true
+            }
+        ]
+    },
+    {
+        "OS": "Windows",
+        "Python_version": "3.11.9",
+        "Test_type": "Stability",
+        "Tests": [
+            {
+                "Id": 0,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Stable": true
+            },
+            {
+                "Id": 1,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Stable": true
+            },
+            {
+                "Id": 2,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Stable": true
+            },
+            {
+                "Id": 3,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Stable": true
+            },
+            {
+                "Id": 4,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Stable": true
+            },
+            {
+                "Id": 5,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Stable": true
+            },
+            {
+                "Id": 6,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Stable": true
+            },
+            {
+                "Id": 7,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Stable": true
+            },
+            {
+                "Id": 8,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Stable": true
+            }
+        ]
+    }
+]

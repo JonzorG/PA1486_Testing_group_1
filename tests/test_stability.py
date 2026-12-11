@@ -7,6 +7,10 @@ from utils.recursive_data import (
     recursive_dict,
     mutual_recursion,
 )
+from utils.datastructures import (
+    sets,
+    dictionaries,
+)
 from utils.test_gather import FileWrite
 from parameterized import parameterized, parameterized_class
 from utils.trace import trace

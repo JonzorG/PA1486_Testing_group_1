@@ -15,26 +15,28 @@ class FileWrite():
         for entry in results:
             if (
                 entry["OS"] == platform.system()
-                and entry["Python version"] == platform.python_version()
-                and entry["Test type"] == test_type
+                and entry["Python_version"] == platform.python_version()
+                and entry["Test_type"] == test_type
             ):
                 break
 
         else:
             entry = {
                 "OS": platform.system(),
-                "Python version": platform.python_version(),
-                "Test type": test_type,
+                "Python_version": platform.python_version(),
+                "Test_type": test_type,
                 "Tests": []
             }
 
             results.append(entry)
 
+        Id = len(entry["Tests"])
         entry["Tests"].append({
+            "Id": Id,
             "Input": str(data),
             "Hash1": data1,
             "Hash2": data2,
-            "Stable": data1 == data2
+            "Passed": data1 == data2
         })
 
         with open("results.json", "w") as file:

@@ -27,3 +27,5 @@ Hash randomization
 Memory references. 
 x = [1, 2] 
 data = [x, x]
+Operative system paths
+Datetime objects

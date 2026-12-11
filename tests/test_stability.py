@@ -53,30 +53,17 @@ class TestStabilityCase(unittest.TestCase):
 
 
     @parameterized.expand(
-<<<<<<< Updated upstream
-        [
-            ("recursive", [1, 2, 3])
-            # Expand with more cases.
-        ]
-        )
-    @trace("test", "test")
-=======
             [
                 ("recursive_list", recursive_list),
                 ("recursive_dict", recursive_dict),
                 ("mutual_recursion", mutual_recursion)
             ])
->>>>>>> Stashed changes
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures
         """
-<<<<<<< Updated upstream
-        data.append(data)
-=======
         data = data()
 
->>>>>>> Stashed changes
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 

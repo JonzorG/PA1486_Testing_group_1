@@ -25,7 +25,7 @@ class TestPICase(unittest.TestCase):
 
 
 
-    @trace("test","test")
+    @trace("F-01","T-91")
     def test_floating_point_stability(self):
 
         """

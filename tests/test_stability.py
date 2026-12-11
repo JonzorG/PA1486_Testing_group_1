@@ -2,6 +2,11 @@ import hashlib
 import math
 import pickle
 import unittest
+from utils.recursive_data import (
+    recursive_list,
+    recursive_dict,
+    mutual_recursion,
+)
 from utils.test_gather import FileWrite
 
 
@@ -56,6 +61,11 @@ class TestStabilityCase(unittest.TestCase):
         )
     @trace("test", "test")
 =======
+            [
+                ("recursive_list", recursive_list),
+                ("recursive_dict", recursive_dict),
+                ("mutual_recursion", mutual_recursion)
+            ])
 >>>>>>> Stashed changes
     def test_recursive_stability(self, name, data):
         """
@@ -63,6 +73,9 @@ class TestStabilityCase(unittest.TestCase):
         """
 <<<<<<< Updated upstream
         data.append(data)
+=======
+        data = data()
+
 >>>>>>> Stashed changes
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)

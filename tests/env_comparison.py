@@ -1,29 +1,12 @@
-""" This is going to the file that runs last, this should gather the data from the diffrent python version runs and os runs. It should collect that data from the results.json file. This should run last in CI jobs"""
-import unittest
+import json
+from os import scandir
+from pathlib import Path
 
-def collect_traced_tests(start_dir = "tests"):
+if __name__ == "__main__":
+    this_dir = Path(__file__).resolve().parent
+    file_path = this_dir / "results.json"
 
-    suite = unittest.defaultTestLoader.discover(start_dir)
+    with open(file_path, "r") as file:
+        data = json.load(file)
 
-    def walk(test_items):
-        if(isinstance(test_items,unittest.TestSuite)):
-            for sub in test_items:
-                yield from walk(sub)
-        else:
-            method = getattr(test_items,test_items._testMethodName)
-            meta = getattr(method,"_trace",None)
-            if meta:
-                yield meta, test_items.id()
-
-    return list(walk(suite))
-
-if __name__ == "__main__" :
-   name = collect_traced_tests()
-   print(name)
-
-
-
-
-
-
-
+    print(data)

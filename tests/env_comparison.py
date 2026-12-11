@@ -11,30 +11,30 @@ def json_data(filename="results.json"):
         return json.load(file)
 
 
-def group_stability_by_id(data):
-    grouped = {}
+def group_by_type_and_id(data):
     """
-    { test_id: { "input": str, "envs": { (os, py_ver): hash_or_None } } }
+    Restructures data to:
+    { test_type: { test_id: { "input": str, "envs": { (os, py_ver): hash_or_None } } } }
     """
+    grouped = defaultdict(dict)
 
     for entry in data:
-        if entry.get("Test_type") != "Stability":
-            continue
-
+        test_type = entry["Test_type"]
         env = (entry["OS"], entry["Python_version"])
+
         for test in entry["Tests"]:
             test_id = test["Id"]
-            if test_id not in grouped:
-                grouped[test_id] = {"input": test["Input"], "envs": {}}
+            if test_id not in grouped[test_type]:
+                grouped[test_type][test_id] = {"input": test["Input"], "envs": {}}
 
-            hash_val = test["Hash1"] if test["Stable"] else None
-            grouped[test_id]["envs"][env] = hash_val
+            hash_val = test["Hash1"] if test["Passed"] else None
+            grouped[test_type][test_id]["envs"][env] = hash_val
 
     return grouped
 
 
 if __name__ == "__main__":
-    data = json_data()
-    grouped = group_stability_by_id(data)
+    data = json_data("results_mock.json")
+    grouped = group_by_type_and_id(data)
 
     print(grouped)

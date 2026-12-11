@@ -1,0 +1,72 @@
+
+import hashlib
+import math
+import pickle
+import unittest
+from utils.test_gather import FileWrite
+from parameterized import parameterized, parameterized_class
+from utils.recursive_data import (
+    recursive_list,
+    recursive_dict,
+    mutual_recursion,
+)
+from utils.trace import trace
+
+class TestCorrectnessCase(unittest.TestCase):
+
+    def setUp(self):
+        self.protocol = 4
+
+
+    @parameterized.expand(
+        [
+            ("float", math.pi),
+            ("float", 0.0),
+            ("float", -0.0),
+            ("float", math.nan),
+            ("float", math.inf),
+            ("float", -math.inf),    
+            # Expand with more cases.
+        ]
+    )
+
+    def test_float_correctness(self, name, data):
+
+        data1 = self.sha256_pickle(data)
+
+        data2 = pickle.dumps(data, protocol=self.protocol)
+        data2 = pickle.loads(data2)
+        data2 = self.sha256_pickle(data2)
+
+        self.assertEqual(data1, data2)
+
+        FileWrite.write_file(self, "Correctness", data, data1, data2)
+
+
+    @parameterized.expand(
+            [
+                ("recursive_list", recursive_list),
+                ("recursive_dict", recursive_dict),
+                ("mutual_recursion", mutual_recursion)
+            ])
+    def test_recursive_stability(self, name, data):
+
+        data = data()
+
+        data1 = self.sha256_pickle(data)
+        data2 = pickle.dumps(data, protocol=self.protocol)
+        data2 = pickle.loads(data2)
+        data2 = self.sha256_pickle(data2)
+
+        self.assertEqual(data1, data2)
+
+        FileWrite.write_file(self, "Correctness", data, data1, data2)
+
+    def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
+        if protocol is None:
+            protocol = self.protocol
+        data = pickle.dumps(value, protocol=protocol)
+        return hashlib.sha256(data).hexdigest()
+    
+if __name__ == "__main__":
+    unittest.main()

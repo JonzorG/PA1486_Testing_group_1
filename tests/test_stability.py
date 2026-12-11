@@ -46,18 +46,24 @@ class TestStabilityCase(unittest.TestCase):
         """Write to JSON file"""
         FileWrite.write_file(self, "Stability", data, data1, data2)
 
+
     @parameterized.expand(
+<<<<<<< Updated upstream
         [
             ("recursive", [1, 2, 3])
             # Expand with more cases.
         ]
         )
     @trace("test", "test")
+=======
+>>>>>>> Stashed changes
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures
         """
+<<<<<<< Updated upstream
         data.append(data)
+>>>>>>> Stashed changes
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 

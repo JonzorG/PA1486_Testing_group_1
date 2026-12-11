@@ -31,10 +31,3 @@ def group_by_type_and_id(data):
             grouped[test_type][test_id]["envs"][env] = hash_val
 
     return grouped
-
-
-if __name__ == "__main__":
-    data = json_data("results_mock.json")
-    grouped = group_by_type_and_id(data)
-
-    print(grouped)

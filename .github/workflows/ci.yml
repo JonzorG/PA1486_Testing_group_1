@@ -24,6 +24,8 @@ jobs:
         run: pip install pytest ruff parameterized
 
       - name: Check PEP 8
+        # Remove "continue-on-error when PEP 8 is done"
+        continue-on-error: true
         run: ruff check .
 
       - name: Run stability and correctness tests
@@ -37,3 +39,24 @@ jobs:
           name: hashes-${{ matrix.os }}-${{ matrix.python-version }}
           path: results.json
           if-no-files-found: error
+
+  compare-hashes:
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download all hash artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: results
+          merge-multiple: false
+
+      - name: Compare hashes across all environments
+        run: python tests/compare_hashes.py

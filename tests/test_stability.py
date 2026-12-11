@@ -8,10 +8,7 @@ from utils.recursive_data import (
     mutual_recursion,
 )
 from utils.test_gather import FileWrite
-
-
 from parameterized import parameterized, parameterized_class
-
 from utils.trace import trace
 
 
@@ -64,6 +61,15 @@ class TestStabilityCase(unittest.TestCase):
         """
         data = data()
 
+        data1 = self.sha256_pickle(data)
+        data2 = self.sha256_pickle(data)
+
+        self.assertEqual(data1, data2)
+
+        FileWrite.write_file(self, "Stability", data, data1, data2)
+
+    @parameterized.expand(dictionaries() + sets())
+    def test_sets_stability(self, name, data):
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 

@@ -10,6 +10,10 @@ from utils.recursive_data import (
     recursive_dict,
     mutual_recursion,
 )
+from utils.datastructures import (
+    sets,
+    dictionaries,
+)
 from utils.trace import trace
 
 class TestCorrectnessCase(unittest.TestCase):

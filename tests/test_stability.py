@@ -1,9 +1,9 @@
 import hashlib
-import json
 import math
 import pickle
 import unittest
-from pathlib import Path
+from utils.test_gather import FileWrite
+
 
 from parameterized import parameterized, parameterized_class
 
@@ -22,12 +22,19 @@ class TestStabilityCase(unittest.TestCase):
 
         self.protocol = 4
 
-    
-
-
-    @trace("F-01","T-91")
-    def test_floating_point_stability(self):
-
+    @parameterized.expand(
+        [
+            ("float", math.pi),
+            ("float", 0.0),
+            ("float", -0.0),
+            ("float", math.nan),
+            ("float", math.inf),
+            ("float", -math.inf),
+            # Expand with more cases.
+        ]
+    )
+    @trace("test", "test")
+    def test_float_stability(self, name, data):
         """
         Function that runs the stability test on pickle
         """
@@ -36,16 +43,22 @@ class TestStabilityCase(unittest.TestCase):
 
         self.assertEqual(data1, data2)
 
-        # Fix this later with different operative systems and python versions so it gets added to the results.json file
-        dict = {}
+        """Write to JSON file"""
+        FileWrite.write_file(self, "Stability", data, data1, data2)
 
-        if Path("results.json").exists():
-            with open("results.json", "w") as file:
-                json.dump(dict, file)
+    @parameterized.expand(
+            [
+                ("recursive", [1, 2, 3])
+            ])
+    def test_recursive_stability(self, name, data):
+        """
+        Stability test for recursive data structures
+        """
+        data = data.append(data)
+        data1 = self.sha256_pickle(data)
+        data2 = self.sha256_pickle(data)
 
-        else:
-            with open("results.json", "w") as file:
-                json.dump(dict, file)
+        self.assertEqual(data1, data2)
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         if protocol is None:

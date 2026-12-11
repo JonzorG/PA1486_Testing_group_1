@@ -1,3 +1,4 @@
+from utils.trace import trace
 import unittest
 import hashlib
 import json
@@ -20,7 +21,12 @@ class TestPICase(unittest.TestCase):
         self.obj = math.pi
         self.protocol = 4
 
-    def run_test(self):
+    
+
+
+
+    @trace("test","test")
+    def test_floating_point_stability(self):
 
         """
         Function that runs the stability test on pickle

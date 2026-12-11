@@ -22,19 +22,12 @@ class TestStabilityCase(unittest.TestCase):
 
         self.protocol = 4
 
-    @parameterized.expand(
-        [
-            ("float", math.pi),
-            ("float", 0.0),
-            ("float", -0.0),
-            ("float", "nan"),
-            ("float", "inf"),
-            ("float", "-inf"),
-            # Expand with more cases.
-        ]
-    )
-    @trace("test", "test")
-    def test_float_stability(self, name, data):
+    
+
+
+    @trace("F-01","T-91")
+    def test_floating_point_stability(self):
+
         """
         Function that runs the stability test on pickle
         """

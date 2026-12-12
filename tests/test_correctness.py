@@ -1,4 +1,3 @@
-
 import hashlib
 import math
 import pickle
@@ -62,7 +61,16 @@ class TestCorrectnessCase(unittest.TestCase):
         data2 = pickle.loads(data2)
         data2 = self.sha256_pickle(data2)
 
+        FileWrite.write_file(self, "Correctness", data, data1, data2)
+
         self.assertEqual(data1, data2)
+
+    @parameterized.expand(dictionaries() + sets())
+    def test_sets_correctness(self, name, data):
+        data1 = self.sha256_pickle(data)
+        data2 = pickle.dumps(data, protocol=self.protocol)
+        data2 = pickle.loads(data2)
+        data2 = self.sha256_pickle(data2)
 
         FileWrite.write_file(self, "Correctness", data, data1, data2)
 

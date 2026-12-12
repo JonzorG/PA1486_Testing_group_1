@@ -60,7 +60,7 @@ class TestStabilityCase(unittest.TestCase):
                 ("recursive_dict", recursive_dict),
                 ("mutual_recursion", mutual_recursion)
             ])
-    @trace("R-02","T-2342","this is a test")
+    @trace("R-01","T-2342","this is a test")
 
     def test_recursive_stability(self, name, data):
         """

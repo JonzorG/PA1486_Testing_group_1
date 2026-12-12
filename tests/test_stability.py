@@ -39,7 +39,8 @@ class TestStabilityCase(unittest.TestCase):
             # Expand with more cases.
         ]
     )
-    @trace("test", "test")
+
+    @trace("R-01","T-91", "The hash should not change over different OS")
     def test_float_stability(self, name, data):
         """
         Function that runs the stability test on pickle
@@ -59,6 +60,8 @@ class TestStabilityCase(unittest.TestCase):
                 ("recursive_dict", recursive_dict),
                 ("mutual_recursion", mutual_recursion)
             ])
+    @trace("R-02","T-2342","this is a test")
+
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures

@@ -1,6 +1,6 @@
 """ This is going to the file that runs last, this should gather the data from the diffrent python version runs and os runs. It should collect that data from the results.json file. This should run last in CI jobs"""
 from dataclasses import dataclass
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 import unittest
 
@@ -52,8 +52,6 @@ def collect_traced_tests(start_dir = "tests") -> list[TestInfo]:
     This function collects all of the meta data from each test function.
 
     """
-
-
     suite = unittest.defaultTestLoader.discover(start_dir) # returns a tree of test suites
     def walk(test_items):
         if(isinstance(test_items,unittest.TestSuite)): # If test_item is another sweet, call walk again
@@ -64,10 +62,9 @@ def collect_traced_tests(start_dir = "tests") -> list[TestInfo]:
             doc_string = method.__doc__ # get the doc string
             meta = getattr(method,"_trace",None) # get the data from the trace decorator
             if meta:
-                yield TestInfo(meta=meta, id=test_items.id(), desc=doc_string) # the meta data exists return the meta data
+                yield TestInfo(meta=meta, id=test_items.id(), desc=doc_string.split("[with ")[0].strip()) # the meta data exists return the meta data
 
     return list(walk(suite)) 
-
 
 def write_out_table():
     """
@@ -82,30 +79,38 @@ def write_out_table():
              ]
     try:
         test_cases_info = collect_traced_tests()
-        for test_case in sorted(test_cases_info, key= lambda t: t.meta["req_id"]):
-            req_id = test_case.meta["req_id"]
-            lines.append(f"| {req_id} | {REQUIREMENTS[req_id]["requirement"]} | {REQUIREMENTS[req_id]["priority"]}| {test_case.meta["test_id"]} | {" ".join(test_case.desc.split())} | {test_case.meta["expected"]} | Pending |")
+        grouped_tests = defaultdict(list)
+        for test_case in test_cases_info:
+                    grouped_tests[test_case.meta["test_id"]].append(test_case)
 
-
+        for group in sorted(grouped_tests.values(), key=lambda g: (g[0].meta["req_id"], g[0].meta["test_id"])):
+                first = group[0]
+                req_id = first.meta["req_id"]
+                test_id = first.meta["test_id"]
+                test_desc = " ".join(first.desc.split())
+                expected_value = first.meta["expected"]
+                lines.append(
+                    f"| {req_id} | {REQUIREMENTS[req_id]['requirement']} | {REQUIREMENTS[req_id]['priority']} | {test_id} | {test_desc} | {expected_value} | Pending |"
+                )
 
     except KeyError as e:
-        raise KeyError(
-                f"The key {e} does not exist... please check the REQUIREMENTS dictionary so that the req_id from the test case is idenetical to the key in REQUIREMENTS"
-                ) from None 
-    counts = Counter(test_case.meta["req_id"] for test_case in test_cases_info)
-    not_covered_requirements = sorted(REQUIREMENTS.keys() - counts.keys())
-    uncovered_str = ""
-    if not_covered_requirements != 0:
-        for req in not_covered_requirements:
-            uncovered_str += f" `{req}` "
+                raise KeyError(
+                    f"The key {e} does not exist... please check the REQUIREMENTS dictionary so that the req_id from the test case is idenetical to the key in REQUIREMENTS"
+                ) from None
+
+    case_counts = Counter(tc.meta["req_id"] for tc in test_cases_info)
+    test_counts = Counter(group[0].meta["req_id"] for group in grouped_tests.values())
+
+    not_covered_requirements = sorted(REQUIREMENTS.keys() - test_counts.keys())
+    uncovered_str = " ".join(f"`{req}`" for req in not_covered_requirements) if not_covered_requirements else "None"
 
     lines.append(f"""
 
 ## Completeness Analysis
 
-* **Requirements Covered:** {len(counts)} / {len(REQUIREMENTS)} ({round(len(counts)/len(REQUIREMENTS), ndigits=2)})
-* **Total Test Methods / Parameterized Cases:** 4 tests (18 cases)
-* **Uncovered Requirements (0 tests):** {uncovered_str}
+* **Requirements Covered:** {len(test_counts)} / {len(REQUIREMENTS)} ({round(len(test_counts)/len(REQUIREMENTS), ndigits=2)})
+* **Total Test Methods / Parameterized Cases:** {len(grouped_tests)} tests ({len(test_cases_info)})
+* **Uncovered Requirements (No tests written for the requirement):** {uncovered_str}
 * **Unverified / Failing Requirements:** `R-03` (Fail), `R-06` (Pending)
 
                  """.strip())
@@ -118,7 +123,7 @@ def write_out_table():
 
 
     for  req_id in REQUIREMENTS:
-        lines.append(f"| {req_id} | {REQUIREMENTS[req_id]["requirement"]} | {counts[req_id]} | Pending | Pending |")
+        lines.append(f"| {req_id} | {REQUIREMENTS[req_id]["requirement"]} | {test_counts[req_id]} | {case_counts[req_id]} | Pending |")
 
     Path("documents/traceability_matrix.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

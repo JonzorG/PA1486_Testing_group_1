@@ -1,6 +1,6 @@
-def trace(feature_id, test_id):
+def trace(req_id, test_id, expected):
     def decorator(func):
-        func._trace = {"feature_id": feature_id, "test_id": test_id}
+        func._trace = {"req_id": req_id, "test_id": test_id, "expected": expected }
         return func
     return decorator
 

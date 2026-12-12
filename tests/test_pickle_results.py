@@ -45,7 +45,23 @@ class TestPickleResults(unittest.TestCase):
             self.fail("\n" + "\n".join(failures))
 
     def test_python_version_consistency(self):
-        """Matching hashed between differen python versions"""
+        """Matching hashed between different python versions"""
+        failures = []
+
+        for test_type, tests in self.grouped.items():
+            for test_id, info in sorted(tests.items()):
+                by_os = defaultdict(dict)
+                for (os_name, py_ver), h in info["envs"].items():
+                    if h is not None:
+                        by_os[os_name][py_ver] = h
+
+                for os_name, py_hashes in sorted(by_os.items()):
+                    if len(set(py_hashes.values())) > 1:
+                        diffs = ", ".join(f"{ver}={h[:8]}" for ver, h in py_hashes.items())
+                        failures.append(f"[{test_type}] ID {test_id} ({info['input']}) | {os_name} -> {diffs}")
+
+        if failures:
+            self.fail("\n" + "\n".join(failures))
 
 
 if __name__ == "__main__":

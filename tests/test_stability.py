@@ -7,11 +7,12 @@ from utils.recursive_data import (
     recursive_dict,
     mutual_recursion,
 )
+from utils.datastructures import (
+    sets,
+    dictionaries,
+)
 from utils.test_gather import FileWrite
-
-
 from parameterized import parameterized, parameterized_class
-
 from utils.trace import trace
 
 
@@ -38,7 +39,8 @@ class TestStabilityCase(unittest.TestCase):
             # Expand with more cases.
         ]
     )
-    @trace("test", "test")
+
+    @trace("R-01","T-91", "The hash should not change over different OS")
     def test_float_stability(self, name, data):
         """
         Function that runs the stability test on pickle
@@ -58,12 +60,23 @@ class TestStabilityCase(unittest.TestCase):
                 ("recursive_dict", recursive_dict),
                 ("mutual_recursion", mutual_recursion)
             ])
+    @trace("R-02","T-2342","this is a test")
+
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures
         """
         data = data()
 
+        data1 = self.sha256_pickle(data)
+        data2 = self.sha256_pickle(data)
+
+        self.assertEqual(data1, data2)
+
+        FileWrite.write_file(self, "Stability", data, data1, data2)
+
+    @parameterized.expand(dictionaries() + sets())
+    def test_sets_stability(self, name, data):
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 

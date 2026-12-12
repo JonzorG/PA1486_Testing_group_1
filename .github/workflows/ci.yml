@@ -40,7 +40,7 @@ jobs:
           path: results.json
           if-no-files-found: error
 
-  compare-hashes:
+  test_pickle_results:
     needs: test
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest

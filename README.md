@@ -13,4 +13,4 @@ Inputs and outputs are defined as identical only when they are **hash-identical*
 * Recursive data structures
 * Other sources of variation
 
-## how to run the Tests
+## How to run the Tests

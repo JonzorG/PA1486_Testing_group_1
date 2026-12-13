@@ -8,10 +8,10 @@ from utils.trace import trace
 
 class TestPickleResults(unittest.TestCase):
     """Verify pickle hash consistency across different
-    enviroments in results.json.
+    environments in results.json.
 
-    Comares recorded hashes grouped by test type and test ID.
-    This test excludes theany anvierment where the original test run failed.
+    Compares recorded hashes grouped by test type and test ID.
+    This test excludes any environment where the original test run failed.
     """
 
     @classmethod
@@ -23,10 +23,14 @@ class TestPickleResults(unittest.TestCase):
     def test_os_consistency(self):
         """Verify that identical inputs produce the same hash across
         operating systems.
-        For each test type and test ID we hold the Python version constant
-        and compares hashes across all available operating systems.
-        Envierments with failed runs are ignored.
 
+        For each test type and test ID we hold the Python version constant
+        and compare hashes across all available operating systems.
+        Environments with failed runs are ignored.
+
+        Fails if any Python version produces more than one unique hash
+        across operating systems.
+        This reports all mismatches with a short (8-char) hash.
         """
         failures = []
 

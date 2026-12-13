@@ -60,7 +60,17 @@ class TestPickleResults(unittest.TestCase):
         "The hash should not change over different python versions",
     )
     def test_python_version_consistency(self):
-        """Matching hashed between different python versions"""
+        """Verify that identical inputs produce the same hash across
+        Python versions.
+
+        For each test type and test ID we hold the Operative system constant
+        and compare hashes across all available Pyton versions.
+        Environments with failed runs are ignored.
+
+        Fails if any Operative system produces more than one unique hash
+        across Python versions.
+        This reports all mismatches with a short (8-char) hash.
+        """
         failures = []
 
         for test_type, tests in self.grouped.items():

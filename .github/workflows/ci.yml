@@ -87,7 +87,7 @@ jobs:
           path: documents/results
           if-no-files-found: warn
 
-traceability:
+  traceability:
     needs: [test, test_pickle_results]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -117,4 +117,3 @@ traceability:
         with:
           name: traceability-matrix
           path: documents/traceability_matrix.md
-  

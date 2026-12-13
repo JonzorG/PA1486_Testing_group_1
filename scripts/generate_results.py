@@ -27,7 +27,7 @@ class TrackingTestResult(unittest.TextTestResult):
 
 
 def main():
-    output_file = sys.argv[1] if len(sys.argv) > 1 else "documents/test_results.json"
+    output_file = sys.argv[1] if len(sys.argv) > 1 else "documents/results/test_results.json"
     pattern = sys.argv[2] if len(sys.argv) > 2 else "test*.py"
 
     suite = unittest.defaultTestLoader.discover(start_dir="tests", pattern=pattern)

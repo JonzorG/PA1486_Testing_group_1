@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+import json
 import unittest
 
 
@@ -15,6 +16,14 @@ REQUIREMENTS = {
     "R-07": {"requirement": "OS Stability", "priority": "High"},
 }
 
+STATUS_PRIORITY = {
+        "Error": 4,
+        "Fail": 3,
+        "Pending": 2,
+        "Pass": 1,
+        "Skipped": 0,
+        }
+
 
 @dataclass
 class TestInfo:
@@ -22,6 +31,24 @@ class TestInfo:
     id: str
     desc: str
 
+
+def resolve_status(statuses: list[str]):
+    """ Returns the highest-priority status from a list, defaulting to pending """
+    if not statuses:
+        return "Pending"
+    return max(statuses, key=lambda s: STATUS_PRIORITY.get(s,0)) # scores each status of the tests
+
+def load_test_outcomes(results_dir = "documents/results") -> dict[str,str]:
+    merged : dict[str,str] = {}
+    for path in Path(results_dir).rglob("test_results.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for test_id, status in data.items():
+            if test_id not in merged:
+                merged[test_id] = status
+            else:
+                merged[test_id] = resolve_status([merged[test_id], status])
+
+    return merged
 
 
 def collect_traced_tests(start_dir: str = "tests") -> list[TestInfo]:
@@ -51,8 +78,7 @@ def group_tests_by_id(test_cases: list[TestInfo]) -> dict[str, list[TestInfo]]:
     return grouped
 
 
-
-def build_matrix_table(grouped_tests: dict[str, list[TestInfo]]) -> list[str]:
+def build_matrix_table(grouped_tests: dict[str, list[TestInfo]], outcomes : dict[str,str]) -> list[str]:
     """Builds the main traceability matrix table."""
     lines = [
         "# Traceability Matrix",
@@ -75,9 +101,13 @@ def build_matrix_table(grouped_tests: dict[str, list[TestInfo]]) -> list[str]:
             expected_value = first.meta["expected"]
             req_info = REQUIREMENTS[req_id]
 
+            group_statuses = [outcomes.get(tc.id, "Pending") for tc in group]
+            result = resolve_status(group_statuses)
+
+
             lines.append(
                 f"| {req_id} | {req_info['requirement']} | {req_info['priority']} "
-                f"| {test_id} | {test_desc} | {expected_value} | Pending |"
+                f"| {test_id} | {test_desc} | {expected_value} | {result} |"
             )
     except KeyError as e:
         raise KeyError(
@@ -87,15 +117,45 @@ def build_matrix_table(grouped_tests: dict[str, list[TestInfo]]) -> list[str]:
     return lines
 
 
+def compute_requirement_statuses(
+    test_cases: list[TestInfo],
+    test_counts: Counter,
+    outcomes: dict[str, str],
+) -> dict[str, str]:
+    """Computes the overall status for each requirement in REQUIREMENTS."""
+    req_statuses: dict[str, str] = {}
+
+    for req_id in REQUIREMENTS:
+        if test_counts[req_id] == 0:
+            req_statuses[req_id] = "Uncovered"
+        else:
+            statuses = [
+                outcomes.get(tc.id, "Pending")
+                for tc in test_cases
+                if tc.meta["req_id"] == req_id
+            ]
+            req_statuses[req_id] = resolve_status(statuses)
+
+    return req_statuses
+
+
 def build_completeness_section(
     test_cases: list[TestInfo],
     grouped_tests: dict[str, list[TestInfo]],
     test_counts: Counter,
+    req_statuses: dict[str, str],
 ) -> list[str]:
     """Builds the completeness analysis bullet list."""
     not_covered = sorted(REQUIREMENTS.keys() - test_counts.keys())
     uncovered_str = " ".join(f"`{req}`" for req in not_covered) if not_covered else "None"
     coverage_ratio = round(len(test_counts) / len(REQUIREMENTS), ndigits=2)
+
+    unverified = [
+        f"`{req_id}` ({req_statuses[req_id]})"
+        for req_id in sorted(REQUIREMENTS)
+        if req_id in test_counts and req_statuses[req_id] != "Pass"
+    ]
+    unverified_str = ", ".join(unverified) if unverified else "None"
 
     return [
         "",
@@ -104,11 +164,14 @@ def build_completeness_section(
         f"* **Requirements Covered:** {len(test_counts)} / {len(REQUIREMENTS)} ({coverage_ratio})",
         f"* **Total Test Methods / Parameterized Cases:** {len(grouped_tests)} tests ({len(test_cases)})",
         f"* **Uncovered Requirements (No tests written for the requirement):** {uncovered_str}",
-        "* **Unverified / Failing Requirements:** `R-03` (Fail), `R-06` (Pending)",
+        f"* **Unverified / Failing Requirements:** {unverified_str}",
     ]
 
-
-def build_summary_table(test_counts: Counter, case_counts: Counter) -> list[str]:
+def build_summary_table(
+    test_counts: Counter,
+    case_counts: Counter,
+    req_statuses: dict[str, str],
+) -> list[str]:
     """Builds the per-requirement summary table."""
     lines = [
         "",
@@ -118,11 +181,10 @@ def build_summary_table(test_counts: Counter, case_counts: Counter) -> list[str]
 
     for req_id, req_info in REQUIREMENTS.items():
         lines.append(
-            f"| {req_id} | {req_info['requirement']} | {test_counts[req_id]} | {case_counts[req_id]} | Pending |"
+            f"| {req_id} | {req_info['requirement']} | {test_counts[req_id]} | {case_counts[req_id]} | {req_statuses[req_id]} |"
         )
 
     return lines
-
 
 def write_out_table(output_path: str = "documents/traceability_matrix.md") -> None:
     """Collects data, builds all Markdown sections, and writes the final file."""
@@ -131,11 +193,13 @@ def write_out_table(output_path: str = "documents/traceability_matrix.md") -> No
 
     case_counts = Counter(tc.meta["req_id"] for tc in test_cases)
     test_counts = Counter(group[0].meta["req_id"] for group in grouped_tests.values())
+    outcomes = load_test_outcomes()
+    req_statuses = compute_requirement_statuses(test_cases, test_counts, outcomes)
 
     lines = [
-        *build_matrix_table(grouped_tests),
-        *build_completeness_section(test_cases, grouped_tests, test_counts),
-        *build_summary_table(test_counts, case_counts),
+        *build_matrix_table(grouped_tests,outcomes),
+        *build_completeness_section(test_cases, grouped_tests, test_counts, req_statuses),
+        *build_summary_table(test_counts, case_counts, req_statuses),
     ]
 
     out = Path(output_path)

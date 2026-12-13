@@ -65,6 +65,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: install dependenciese
+        run: pip install parameterized
+
       - name: Download all hash artifacts
         uses: actions/download-artifact@v4
         with:
@@ -74,4 +77,12 @@ jobs:
 
 
       - name: Compare hashes across all environments
-        run: python tests/test_pickle_results.py
+        run: python generate_results.py documents/results/pickle/test_results.json test_pickle_results.py 
+
+      - name: Upload pickle test results
+        if: always()
+        uses: actions/upload-artifacts@v4
+        with:
+          name: test-results-pickle
+          path: documents/results
+          if-no-files-found: warn

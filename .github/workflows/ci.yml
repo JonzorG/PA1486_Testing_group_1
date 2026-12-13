@@ -81,8 +81,40 @@ jobs:
 
       - name: Upload pickle test results
         if: always()
-        uses: actions/upload-artifacts@v4
+        uses: actions/upload-artifact@v4
         with:
           name: test-results-pickle
           path: documents/results
           if-no-files-found: warn
+
+traceability:
+    needs: [test, test_pickle_results]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install parameterized
+
+      - name: Download all test result artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: test-results-*
+          path: documents/results
+          merge-multiple: false
+
+      - name: Generate traceability matrix
+        run: python collect_tracability.py
+
+      - name: Upload traceability matrix
+        uses: actions/upload-artifact@v4
+        with:
+          name: traceability-matrix
+          path: documents/traceability_matrix.md
+  

@@ -7,7 +7,8 @@ from utils.trace import trace
 
 
 class TestPickleResults(unittest.TestCase):
-    """Verify pickle hash consistency across different enviroments in results.json.
+    """Verify pickle hash consistency across different
+    enviroments in results.json.
 
     Comares recorded hashes grouped by test type and test ID.
     This test excludes theany anvierment where the original test run failed.
@@ -20,7 +21,13 @@ class TestPickleResults(unittest.TestCase):
 
     @trace("R-01", "CO-01", "The hash should not change over different OS")
     def test_os_consistency(self):
-        """Matching hashed between differen OS"""
+        """Verify that identical inputs produce the same hash across
+        operating systems.
+        For each test type and test ID we hold the Python version constant
+        and compares hashes across all available operating systems.
+        Envierments with failed runs are ignored.
+
+        """
         failures = []
 
         for test_type, tests in self.grouped.items():
@@ -32,13 +39,22 @@ class TestPickleResults(unittest.TestCase):
 
                 for py_ver, os_hashes in sorted(by_python.items()):
                     if len(set(os_hashes.values())) > 1:
-                        diffs = ", ".join(f"{os}={h[:8]}" for os, h in os_hashes.items())
-                        failures.append(f"[{test_type}] ID {test_id} ({info['input']}) | Python {py_ver} -> {diffs}")
+                        diffs = ", ".join(
+                            f"{os}={h[:8]}" for os, h in os_hashes.items()
+                        )
+                        failures.append(
+                            f"[{test_type}] ID {test_id} ({info['input']}) |"
+                            f" Python {py_ver} -> {diffs}"
+                        )
 
         if failures:
             self.fail("\n" + "\n".join(failures))
 
-    @trace("R-02", "CP-01", "The hash should not change over different python versions")
+    @trace(
+        "R-02",
+        "CP-01",
+        "The hash should not change over different python versions",
+    )
     def test_python_version_consistency(self):
         """Matching hashed between different python versions"""
         failures = []
@@ -52,8 +68,13 @@ class TestPickleResults(unittest.TestCase):
 
                 for os_name, py_hashes in sorted(by_os.items()):
                     if len(set(py_hashes.values())) > 1:
-                        diffs = ", ".join(f"{ver}={h[:8]}" for ver, h in py_hashes.items())
-                        failures.append(f"[{test_type}] ID {test_id} ({info['input']}) | {os_name} -> {diffs}")
+                        diffs = ", ".join(
+                            f"{ver}={h[:8]}" for ver, h in py_hashes.items()
+                        )
+                        failures.append(
+                            f"[{test_type}] ID {test_id} ({info['input']}) |"
+                            f" {os_name} -> {diffs}"
+                        )
 
         if failures:
             self.fail("\n" + "\n".join(failures))

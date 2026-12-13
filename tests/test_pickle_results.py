@@ -3,6 +3,8 @@ from collections import defaultdict
 
 from scripts.data_loader import group_by_type_and_id, json_data
 
+from utils.trace import trace
+
 
 class TestPickleResults(unittest.TestCase):
     @classmethod
@@ -10,6 +12,7 @@ class TestPickleResults(unittest.TestCase):
         data = json_data("results.json")
         cls.grouped = group_by_type_and_id(data)
 
+    @trace("R-01", "CO-01", "The hash should not change over different OS")
     def test_os_consistency(self):
         """Matching hashed between differen OS"""
         failures = []
@@ -29,6 +32,7 @@ class TestPickleResults(unittest.TestCase):
         if failures:
             self.fail("\n" + "\n".join(failures))
 
+    @trace("R-02", "CP-01", "The hash should not change over different python versions")
     def test_python_version_consistency(self):
         """Matching hashed between different python versions"""
         failures = []

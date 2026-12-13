@@ -1,13 +1,13 @@
 import unittest
 from collections import defaultdict
 
-from data_loader import group_by_type_and_id, json_data
+from scripts.data_loader import group_by_type_and_id, json_data
 
 
 class TestPickleResults(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        data = json_data("results_mock.json")
+        data = json_data("results.json")
         cls.grouped = group_by_type_and_id(data)
 
     def test_os_consistency(self):
@@ -47,7 +47,3 @@ class TestPickleResults(unittest.TestCase):
 
         if failures:
             self.fail("\n" + "\n".join(failures))
-
-
-if __name__ == "__main__":
-    unittest.main(verbosity=0)

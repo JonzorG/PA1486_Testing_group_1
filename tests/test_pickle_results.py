@@ -7,11 +7,11 @@ from utils.trace import trace
 
 
 class TestPickleResults(unittest.TestCase):
-    """Verify pickle hash consistency across different
-    environments in results.json.
+    """Verify pickle hash consistency across environments.
 
-    Compares recorded hashes grouped by test type and test ID.
-    This test excludes any environment where the original test run failed.
+    Compares recorded hashes from results.json grouped by test type
+    and test ID. Excludes any environment where the original test run
+    failed.
     """
 
     @classmethod
@@ -21,16 +21,15 @@ class TestPickleResults(unittest.TestCase):
 
     @trace("R-01", "CO-01", "The hash should not change over different OS")
     def test_os_consistency(self):
-        """Verify that identical inputs produce the same hash across
-        operating systems.
+        """Verify hashes match across operating systems.
 
-        For each test type and test ID we hold the Python version constant
-        and compare hashes across all available operating systems.
+        For each test type and ID, holds the Python version constant
+        and compares hashes across all available operating systems.
         Environments with failed runs are ignored.
 
         Fails if any Python version produces more than one unique hash
-        across operating systems.
-        This reports all mismatches with a short (8-char) hash.
+        across operating systems, reporting all mismatches with a
+        short (8-char) hash.
         """
         failures = []
 
@@ -60,16 +59,15 @@ class TestPickleResults(unittest.TestCase):
         "The hash should not change over different python versions",
     )
     def test_python_version_consistency(self):
-        """Verify that identical inputs produce the same hash across
-        Python versions.
+        """Verify hashes match across Python versions.
 
-        For each test type and test ID we hold the Operative system constant
-        and compare hashes across all available Pyton versions.
+        For each test type and ID, holds the operating system constant
+        and compares hashes across all available Python versions.
         Environments with failed runs are ignored.
 
-        Fails if any Operative system produces more than one unique hash
-        across Python versions.
-        This reports all mismatches with a short (8-char) hash.
+        Fails if any operating system produces more than one unique
+        hash across Python versions, reporting all mismatches with a
+        short (8-char) hash.
         """
         failures = []
 

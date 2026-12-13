@@ -2,10 +2,11 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+DOCUMENTS_DIR = Path(__file__).resolve().parents[1] / "documents"
+
 
 def json_data(filename="results.json"):
-    this_dir = Path(__file__).resolve().parent
-    file_path = this_dir / filename
+    file_path = DOCUMENTS_DIR / filename
 
     with open(file_path, "r") as file:
         return json.load(file)

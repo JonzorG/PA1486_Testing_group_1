@@ -30,11 +30,11 @@ jobs:
 
       - name: Run stability tests
         if: ${{!cancelled()}}
-        run: python generate_results.py documents/results/stability/test_results.json test_stability.py
+        run: python scripts/generate_results.py documents/results/stability/test_results.json test_stability.py
 
       - name: Run correctness tests
         if: ${{!cancelled()}}
-        run: python generate_results.py documents/results/correctness/test_results.json test_correctness.py
+        run: python scripts/generate_results.py documents/results/correctness/test_results.json test_correctness.py
 
       - name: Upload hash results
         if: always()
@@ -77,7 +77,7 @@ jobs:
 
 
       - name: Compare hashes across all environments
-        run: python generate_results.py documents/results/pickle/test_results.json test_pickle_results.py 
+        run: python scripts/generate_results.py documents/results/pickle/test_results.json test_pickle_results.py 
 
       - name: Upload pickle test results
         if: always()
@@ -110,7 +110,7 @@ jobs:
           merge-multiple: false
 
       - name: Generate traceability matrix
-        run: python collect_tracability.py
+        run: python scripts/collect_tracability.py
 
       - name: Upload traceability matrix
         uses: actions/upload-artifact@v4

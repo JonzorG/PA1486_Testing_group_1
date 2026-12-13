@@ -7,6 +7,12 @@ from utils.trace import trace
 
 
 class TestPickleResults(unittest.TestCase):
+    """Verify pickle hash consistency across different enviroments in results.json.
+
+    Comares recorded hashes grouped by test type and test ID.
+    This test excludes theany anvierment where the original test run failed.
+    """
+
     @classmethod
     def setUpClass(cls):
         data = json_data("results.json")

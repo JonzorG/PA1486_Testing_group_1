@@ -3,6 +3,9 @@ import sys
 import unittest
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 class TrackingTestResult(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):

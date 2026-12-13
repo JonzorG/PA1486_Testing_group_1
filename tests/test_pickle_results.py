@@ -1,0 +1,53 @@
+import unittest
+from collections import defaultdict
+
+from scripts.data_loader import group_by_type_and_id, json_data
+
+from utils.trace import trace
+
+
+class TestPickleResults(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        data = json_data("results.json")
+        cls.grouped = group_by_type_and_id(data)
+
+    @trace("R-01", "CO-01", "The hash should not change over different OS")
+    def test_os_consistency(self):
+        """Matching hashed between differen OS"""
+        failures = []
+
+        for test_type, tests in self.grouped.items():
+            for test_id, info in sorted(tests.items()):
+                by_python = defaultdict(dict)
+                for (os_name, py_ver), h in info["envs"].items():
+                    if h is not None:
+                        by_python[py_ver][os_name] = h
+
+                for py_ver, os_hashes in sorted(by_python.items()):
+                    if len(set(os_hashes.values())) > 1:
+                        diffs = ", ".join(f"{os}={h[:8]}" for os, h in os_hashes.items())
+                        failures.append(f"[{test_type}] ID {test_id} ({info['input']}) | Python {py_ver} -> {diffs}")
+
+        if failures:
+            self.fail("\n" + "\n".join(failures))
+
+    @trace("R-02", "CP-01", "The hash should not change over different python versions")
+    def test_python_version_consistency(self):
+        """Matching hashed between different python versions"""
+        failures = []
+
+        for test_type, tests in self.grouped.items():
+            for test_id, info in sorted(tests.items()):
+                by_os = defaultdict(dict)
+                for (os_name, py_ver), h in info["envs"].items():
+                    if h is not None:
+                        by_os[os_name][py_ver] = h
+
+                for os_name, py_hashes in sorted(by_os.items()):
+                    if len(set(py_hashes.values())) > 1:
+                        diffs = ", ".join(f"{ver}={h[:8]}" for ver, h in py_hashes.items())
+                        failures.append(f"[{test_type}] ID {test_id} ({info['input']}) | {os_name} -> {diffs}")
+
+        if failures:
+            self.fail("\n" + "\n".join(failures))

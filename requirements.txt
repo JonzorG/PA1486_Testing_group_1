@@ -1,2 +1,5 @@
-pytest
+unittest
 flake8
+pickle
+json
+parameterized

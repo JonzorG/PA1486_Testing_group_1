@@ -5,8 +5,8 @@ from pathlib import Path
 class FileWrite():
     def write_file(self, test_type, data, data1, data2) -> None:
         # Check if file exists
-        if Path("results.json").exists():
-            with open("results.json", "r") as file:
+        if Path("documents/results.json").exists():
+            with open("documents/results.json", "r") as file:
                 results = json.load(file)
         else:
             results = []
@@ -39,5 +39,5 @@ class FileWrite():
             "Stable": data1 == data2
         })
 
-        with open("results.json", "w") as file:
+        with open("documents/results.json", "w") as file:
             json.dump(results, file, indent=4)

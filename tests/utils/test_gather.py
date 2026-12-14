@@ -4,9 +4,13 @@ from pathlib import Path
 
 class FileWrite():
     def write_file(self, test_type, data, data1, data2) -> None:
+        os_name = platform.system().lower()  
+        py_version = platform.python_version()
+        path_to_results = Path("documents/results")/f"pickle_results_{os_name}_{py_version}.json"
+        Path(path_to_results).parent.mkdir(parents=True, exist_ok=True)
         # Check if file exists
-        if Path("documents/results.json").exists():
-            with open("documents/results.json", "r") as file:
+        if Path(path_to_results).exists():
+            with open(path_to_results, "r", encoding="utf-8") as file:
                 results = json.load(file)
         else:
             results = []
@@ -39,5 +43,5 @@ class FileWrite():
             "Passed": data1 == data2
         })
 
-        with open("documents/results.json", "w") as file:
+        with open(path_to_results, "w", encoding="utf-8") as file:
             json.dump(results, file, indent=4)

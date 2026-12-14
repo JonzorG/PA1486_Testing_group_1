@@ -39,7 +39,6 @@ class TestStabilityCase(unittest.TestCase):
             # Expand with more cases.
         ]
     )
-
     @trace("R-01","T-91", "The hash should not change over different OS")
     def test_float_stability(self, name, data):
         """
@@ -48,10 +47,11 @@ class TestStabilityCase(unittest.TestCase):
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 
-        self.assertEqual(data1, data2)
-
         """Write to JSON file"""
         FileWrite.write_file(self, "Stability", data, data1, data2)
+
+        self.assertEqual(data1, data2)
+
 
 
     @parameterized.expand(
@@ -61,7 +61,6 @@ class TestStabilityCase(unittest.TestCase):
                 ("mutual_recursion", mutual_recursion)
             ])
     @trace("R-01","T-2342","this is a test")
-
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures

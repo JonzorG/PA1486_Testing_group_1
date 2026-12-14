@@ -1,6 +1,7 @@
 name: Pickle Stability & Correctness CI
 
 on: [push, pull_request, workflow_dispatch]
+
 env:
   PYTHONPATH: "."
 
@@ -31,21 +32,12 @@ jobs:
         run: ruff check .
 
       - name: Run stability tests
-        if: ${{!cancelled()}}
+        if: ${{ !cancelled() }}
         run: python scripts/generate_results.py documents/results/stability/test_results.json test_stability.py
 
       - name: Run correctness tests
-        if: ${{!cancelled()}}
+        if: ${{ !cancelled() }}
         run: python scripts/generate_results.py documents/results/correctness/test_results.json test_correctness.py
-
-      - name: Upload hash results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: hashes-${{ matrix.os }}-${{ matrix.python-version }}
-          path: documents/results.json
-          if-no-files-found: error
-
 
       - name: Upload test results
         if: always()
@@ -67,19 +59,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: install dependenciese
+      - name: Install dependencies
         run: pip install parameterized
 
-      - name: Download all hash artifacts
-        uses: actions/download-artifact@v4
-        with:
-          pattern: hashes-*
-          path: results
-          merge-multiple: false
-
-
       - name: Compare hashes across all environments
-        run: python scripts/generate_results.py documents/results/pickle/test_results.json test_pickle_results.py 
+        run: python scripts/generate_results.py documents/results/pickle/test_results.json test_pickle_results.py
 
       - name: Upload pickle test results
         if: always()

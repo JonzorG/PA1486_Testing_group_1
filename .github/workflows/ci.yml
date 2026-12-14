@@ -38,15 +38,6 @@ jobs:
         if: ${{!cancelled()}}
         run: python scripts/generate_results.py documents/results/correctness/test_results.json test_correctness.py
 
-      - name: Upload hash results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: hashes-${{ matrix.os }}-${{ matrix.python-version }}
-          path: documents/results.json
-          if-no-files-found: error
-
-
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4

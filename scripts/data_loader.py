@@ -9,7 +9,7 @@ def json_data(filename="results.json"):
     """Load and parse a JSON file from the documents directory."""
     file_path = DOCUMENTS_DIR / filename
 
-    with open(file_path, "r") as file:
+    with open(file_path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 

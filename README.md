@@ -11,6 +11,6 @@ Inputs and outputs are defined as identical only when they are **hash-identical*
 * Different Python versions (same pickle protocol)
 * Floating-point accuracy
 * Recursive data structures
-* Other sources of variation
+* Sets and dictionaries
 
 ## How to run the Tests

@@ -110,3 +110,7 @@ jobs:
         with:
           name: traceability-matrix
           path: documents/traceability_matrix.md
+
+      - name : Generate traceability matrix to the job summary
+        run : cat documents/traceability_matrix.md >> "$GITHUB_STEP_SUMMARY"
+

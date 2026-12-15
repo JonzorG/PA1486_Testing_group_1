@@ -36,10 +36,16 @@ class TestStabilityCase(unittest.TestCase):
             ("float", math.nan),
             ("float", math.inf),
             ("float", -math.inf),
-            # Expand with more cases.
+            ("float", math.e),
+            ("float", -math.e)
         ]
     )
-    @trace("R-01","T-91", "The hash should not change over different OS")
+
+    @trace(
+        "R-03",
+        "CF-02", 
+        "The copies of the float object should be hash-identical after pickling."
+    )
     def test_float_stability(self, name, data):
         """
         Function that runs the stability test on pickle
@@ -60,7 +66,12 @@ class TestStabilityCase(unittest.TestCase):
                 ("recursive_dict", recursive_dict),
                 ("mutual_recursion", mutual_recursion)
             ])
-    @trace("R-01","T-2342","this is a test")
+    @trace(
+        "R-04",
+        "C-02",
+        "The copies of the recursive object should be hash-identical after pickling."
+    )
+
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures
@@ -76,7 +87,15 @@ class TestStabilityCase(unittest.TestCase):
 
 
     @parameterized.expand(dictionaries() + sets())
+    @trace(
+        "R-05",
+        "COV-02",
+        "The copies of the dict and set objects should be hash-identical after pickling."
+    )    
     def test_sets_stability(self, name, data):
+        """
+        Tests the stability of dict and set objects by pickling two copies of the same object so as to see that their hash values are the same.
+        """
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 
@@ -85,6 +104,9 @@ class TestStabilityCase(unittest.TestCase):
         self.assertEqual(data1, data2)
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
+        """
+        A function that pickles the input value, and then returns its hash value.
+        """
         if protocol is None:
             protocol = self.protocol
         data = pickle.dumps(value, protocol=protocol)

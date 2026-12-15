@@ -59,8 +59,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
+      - name: install dependencies
         run: pip install parameterized
+
+      - name: Download all test results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: test-results-*
+          path: documents/results
+          merge-multiple: false
 
       - name: Compare hashes across all environments
         run: python scripts/generate_results.py documents/results/pickle/test_results.json test_pickle_results.py
@@ -103,3 +110,7 @@ jobs:
         with:
           name: traceability-matrix
           path: documents/traceability_matrix.md
+
+      - name : Generate traceability matrix to the job summary
+        run : cat documents/traceability_matrix.md >> "$GITHUB_STEP_SUMMARY"
+

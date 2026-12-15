@@ -53,10 +53,11 @@ class TestStabilityCase(unittest.TestCase):
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 
-        self.assertEqual(data1, data2)
-
         """Write to JSON file"""
         FileWrite.write_file(self, "Stability", data, data1, data2)
+
+        self.assertEqual(data1, data2)
+
 
 
     @parameterized.expand(

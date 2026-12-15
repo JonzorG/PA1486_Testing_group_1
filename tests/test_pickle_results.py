@@ -16,7 +16,9 @@ class TestPickleResults(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        data = json_data("results.json")
+        data = json_data()
+        if not data:
+            raise AssertionError("No pickle_results_*.json file found in documents/results")
         cls.grouped = group_by_type_and_id(data)
 
     @trace("R-01", "CO-01", "The hash should not change over different OS")

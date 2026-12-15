@@ -49,9 +49,9 @@ class TestCorrectnessCase(unittest.TestCase):
         data2 = pickle.loads(data2)
         data2 = self.sha256_pickle(data2)
 
+        FileWrite.write_file(self, "Correctness", data, data1, data2)
         self.assertEqual(data1, data2)
 
-        FileWrite.write_file(self, "Correctness", data, data1, data2)
 
 
     @parameterized.expand(
@@ -95,8 +95,12 @@ class TestCorrectnessCase(unittest.TestCase):
         data2 = pickle.dumps(data, protocol=self.protocol)
         data2 = pickle.loads(data2)
         data2 = self.sha256_pickle(data2)
-
+        
         FileWrite.write_file(self, "Correctness", data, data1, data2)
+
+        self.assertEqual(data1, data2)
+
+        
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         """

@@ -36,7 +36,8 @@ class TestStabilityCase(unittest.TestCase):
             ("float", math.nan),
             ("float", math.inf),
             ("float", -math.inf),
-            # Expand with more cases.
+            ("float", math.e),
+            ("float", -math.e)
         ]
     )
 

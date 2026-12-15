@@ -78,6 +78,9 @@ class TestStabilityCase(unittest.TestCase):
 
     @parameterized.expand(dictionaries() + sets())
     def test_sets_stability(self, name, data):
+        """
+        Tests the stability of dict and set objects by pickling two copies of the same object so as to see that their hash values are the same.
+        """
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
 
@@ -86,6 +89,9 @@ class TestStabilityCase(unittest.TestCase):
         self.assertEqual(data1, data2)
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
+        """
+        A function that pickles the input value, and then returns its hash value.
+        """
         if protocol is None:
             protocol = self.protocol
         data = pickle.dumps(value, protocol=protocol)

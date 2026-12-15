@@ -33,7 +33,11 @@ class TestCorrectnessCase(unittest.TestCase):
             ("float", -math.e)
         ]
     )
-
+    @trace(
+        "R-03",
+        "CF-01",
+        "The unpickled hashed float object should be hash-identical to the originally hashed float object."
+    )
     def test_float_correctness(self, name, data):
         """
         Tests that float objects are pickled and unpickled correctly by comparing the objects' hash to it's originally hashed version.
@@ -56,6 +60,11 @@ class TestCorrectnessCase(unittest.TestCase):
                 ("recursive_dict", recursive_dict),
                 ("mutual_recursion", mutual_recursion)
             ])
+    @trace(
+        "R-04",
+        "CR-01",
+        "The unpickled hashed recursive object should be hash-identical to the originally hashed float object."
+    )
     def test_recursive_correctness(self, name, data):
         """
         Tests that recursive objects such as lists and dicts are correctly unpickled by comparing the hashed unpickled object to it's originally hashed object.
@@ -73,6 +82,11 @@ class TestCorrectnessCase(unittest.TestCase):
         self.assertEqual(data1, data2)
 
     @parameterized.expand(dictionaries() + sets())
+    @trace(
+        "R-05",
+        "COV-01",
+        "The unpickled hashed dict and set objects should be hash-identical to the originally hashed float object."
+    )
     def test_sets_correctness(self, name, data):
         """
         Tests that dict and set objects are correctly unpickled by comparing the hashed unpickled object to it's originally hashed object.

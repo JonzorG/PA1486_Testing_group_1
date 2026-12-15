@@ -40,7 +40,11 @@ class TestStabilityCase(unittest.TestCase):
         ]
     )
 
-    @trace("R-01","T-91", "The hash should not change over different OS")
+    @trace(
+        "R-03",
+        "CF-02", 
+        "The copies of the float object should be hash-identical after pickling."
+    )
     def test_float_stability(self, name, data):
         """
         Function that runs the stability test on pickle
@@ -60,7 +64,11 @@ class TestStabilityCase(unittest.TestCase):
                 ("recursive_dict", recursive_dict),
                 ("mutual_recursion", mutual_recursion)
             ])
-    @trace("R-01","T-2342","this is a test")
+    @trace(
+        "R-04",
+        "C-02",
+        "The copies of the recursive object should be hash-identical after pickling."
+    )
 
     def test_recursive_stability(self, name, data):
         """
@@ -77,6 +85,11 @@ class TestStabilityCase(unittest.TestCase):
 
 
     @parameterized.expand(dictionaries() + sets())
+    @trace(
+        "R-05",
+        "COV-02",
+        "The copies of the dict and set objects should be hash-identical after pickling."
+    )    
     def test_sets_stability(self, name, data):
         """
         Tests the stability of dict and set objects by pickling two copies of the same object so as to see that their hash values are the same.

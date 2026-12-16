@@ -10,11 +10,8 @@ import unittest
 REQUIREMENTS = {
     "R-01": {"requirement": "Cross-OS Stability", "priority": "High"},
     "R-02": {"requirement": "Cross-Version Stability", "priority": "High"},
-    "R-03": {"requirement": "Floating-Point Accuracy", "priority": "High"},
-    "R-04": {"requirement": "Recursive Data Structures", "priority": "Medium"},
-    "R-05": {"requirement": "Other Sources of Variation", "priority": "Medium"},
-    "R-06": {"requirement": "Correctness", "priority": "High"},
-    "R-07": {"requirement": "OS Stability", "priority": "High"},
+    "R-03": {"requirement": "OS Correctness", "priority": "High"},
+    "R-04": {"requirement": "OS Stability", "priority": "High"},
 }
 
 STATUS_PRIORITY = {

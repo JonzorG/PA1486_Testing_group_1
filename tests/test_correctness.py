@@ -40,7 +40,7 @@ class TestCorrectnessCase(unittest.TestCase):
     )
     def test_float_correctness(self, name, data):
         """
-        Function that checks the correctness of pickle on float objects
+        Method that checks the correctness of pickle on float objects
         """
 
         data1 = self.sha256_pickle(data)
@@ -67,7 +67,7 @@ class TestCorrectnessCase(unittest.TestCase):
     )
     def test_recursive_correctness(self, name, data):
         """
-        Function that checks the correctness of pickle on recursive data structures
+        Method that checks the correctness of pickle on recursive data structures
         """
 
         data = data()
@@ -89,7 +89,7 @@ class TestCorrectnessCase(unittest.TestCase):
     )
     def test_sets_correctness(self, name, data):
         """
-        Function that checks the correctness of pickle on set and dictionary objects.
+        Method that checks the correctness of pickle on set and dictionary objects.
         """
         data1 = self.sha256_pickle(data)
         data2 = pickle.dumps(data, protocol=self.protocol)
@@ -100,7 +100,7 @@ class TestCorrectnessCase(unittest.TestCase):
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         """
-        A function to return the sha256 of the input value.
+        A Method to return the sha256 of the input value.
         """
         if protocol is None:
             protocol = self.protocol

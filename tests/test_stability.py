@@ -23,7 +23,7 @@ class TestStabilityCase(unittest.TestCase):
 
     def setUp(self):
         """
-        A setup function that gets called internally within the unittest.TestCase construct so that values are available in the test function.
+        A setup method that gets called internally within the unittest.TestCase construct so that values are available in the test Method.
         """
 
         self.protocol = 4
@@ -47,7 +47,7 @@ class TestStabilityCase(unittest.TestCase):
     )
     def test_float_stability(self, name, data):
         """
-        Function that checks the stability of pickle on float objects.
+        Method that checks the stability of pickle on float objects.
         """
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
@@ -72,7 +72,7 @@ class TestStabilityCase(unittest.TestCase):
 
     def test_recursive_stability(self, name, data):
         """
-        Function that checks the stability of pickle on recursive data structures.
+        Method that checks the stability of pickle on recursive data structures.
         """
         data = data()
 
@@ -92,7 +92,7 @@ class TestStabilityCase(unittest.TestCase):
     )    
     def test_sets_stability(self, name, data):
         """
-        Function that checks the stability of pickle on set and dictionary objects.
+        Method that checks the stability of pickle on set and dictionary objects.
         """
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
@@ -103,7 +103,7 @@ class TestStabilityCase(unittest.TestCase):
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         """
-        A function that pickles the input value, and then returns its hash value.
+        A method that pickles the input value, and then returns its hash value.
         """
         if protocol is None:
             protocol = self.protocol

@@ -35,12 +35,12 @@ class TestCorrectnessCase(unittest.TestCase):
     )
     @trace(
         "R-03",
-        "CF-01",
+        "CC-01",
         "The unpickled hashed float object should be hash-identical to the originally hashed float object."
     )
     def test_float_correctness(self, name, data):
         """
-        Tests that float objects are pickled and unpickled correctly by comparing the objects' hash to it's originally hashed version.
+        Method that checks the correctness of pickle on float objects
         """
 
         data1 = self.sha256_pickle(data)
@@ -61,13 +61,13 @@ class TestCorrectnessCase(unittest.TestCase):
                 ("mutual_recursion", mutual_recursion)
             ])
     @trace(
-        "R-04",
-        "CR-01",
+        "R-03",
+        "CC-02",
         "The unpickled hashed recursive object should be hash-identical to the originally hashed float object."
     )
     def test_recursive_correctness(self, name, data):
         """
-        Tests that recursive objects such as lists and dicts are correctly unpickled by comparing the hashed unpickled object to it's originally hashed object.
+        Method that checks the correctness of pickle on recursive data structures
         """
 
         data = data()
@@ -83,13 +83,13 @@ class TestCorrectnessCase(unittest.TestCase):
 
     @parameterized.expand(dictionaries() + sets())
     @trace(
-        "R-05",
-        "COV-01",
+        "R-03",
+        "CC-03",
         "The unpickled hashed dict and set objects should be hash-identical to the originally hashed float object."
     )
     def test_sets_correctness(self, name, data):
         """
-        Tests that dict and set objects are correctly unpickled by comparing the hashed unpickled object to it's originally hashed object.
+        Method that checks the correctness of pickle on set and dictionary objects.
         """
         data1 = self.sha256_pickle(data)
         data2 = pickle.dumps(data, protocol=self.protocol)
@@ -104,7 +104,7 @@ class TestCorrectnessCase(unittest.TestCase):
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         """
-        A function to return the sha256 of the input value.
+        A Method to return the sha256 of the input value.
         """
         if protocol is None:
             protocol = self.protocol

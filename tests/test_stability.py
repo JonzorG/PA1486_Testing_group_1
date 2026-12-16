@@ -23,7 +23,7 @@ class TestStabilityCase(unittest.TestCase):
 
     def setUp(self):
         """
-        A setup function that gets called internally within the unittest.TestCase construct so that values are available in the test function.
+        A setup method that gets called internally within the unittest.TestCase construct so that values are available in the test Method.
         """
 
         self.protocol = 4
@@ -42,13 +42,13 @@ class TestStabilityCase(unittest.TestCase):
     )
 
     @trace(
-        "R-03",
-        "CF-02", 
-        "The copies of the float object should be hash-identical after pickling."
+        "R-04",
+        "CS-01", 
+        "Copies of a float object should be hash-identical after pickling and hashing both of them."
     )
     def test_float_stability(self, name, data):
         """
-        Function that runs the stability test on pickle
+        Method that checks the stability of pickle on float objects.
         """
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
@@ -68,13 +68,13 @@ class TestStabilityCase(unittest.TestCase):
             ])
     @trace(
         "R-04",
-        "C-02",
-        "The copies of the recursive object should be hash-identical after pickling."
+        "CS-02",
+        "Copies of a recursive object should be hash-identical after pickling and hashing them both."
     )
 
     def test_recursive_stability(self, name, data):
         """
-        Stability test for recursive data structures
+        Method that checks the stability of pickle on recursive data structures.
         """
         data = data()
 
@@ -88,13 +88,13 @@ class TestStabilityCase(unittest.TestCase):
 
     @parameterized.expand(dictionaries() + sets())
     @trace(
-        "R-05",
-        "COV-02",
-        "The copies of the dict and set objects should be hash-identical after pickling."
+        "R-04",
+        "CS-03",
+        "Copies of dict and set objects should be hash-identical after pickling and hashing them both."
     )    
     def test_sets_stability(self, name, data):
         """
-        Tests the stability of dict and set objects by pickling two copies of the same object so as to see that their hash values are the same.
+        Method that checks the stability of pickle on set and dictionary objects.
         """
         data1 = self.sha256_pickle(data)
         data2 = self.sha256_pickle(data)
@@ -105,7 +105,7 @@ class TestStabilityCase(unittest.TestCase):
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         """
-        A function that pickles the input value, and then returns its hash value.
+        A method that pickles the input value, and then returns its hash value.
         """
         if protocol is None:
             protocol = self.protocol

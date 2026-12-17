@@ -2,17 +2,18 @@ import hashlib
 import math
 import pickle
 import unittest
-from utils.recursive_data import (
-    recursive_list,
-    recursive_dict,
-    mutual_recursion,
-)
+
+from parameterized import parameterized
 from utils.datastructures import (
-    sets,
     dictionaries,
+    sets,
+)
+from utils.recursive_data import (
+    mutual_recursion,
+    recursive_dict,
+    recursive_list,
 )
 from utils.test_gather import FileWrite
-from parameterized import parameterized, parameterized_class
 from utils.trace import trace
 
 
@@ -37,14 +38,13 @@ class TestStabilityCase(unittest.TestCase):
             ("float", math.inf),
             ("float", -math.inf),
             ("float", math.e),
-            ("float", -math.e)
+            ("float", -math.e),
         ]
     )
-
     @trace(
         "R-03",
-        "CF-02", 
-        "The copies of the float object should be hash-identical after pickling."
+        "CF-02",
+        "The copies of the float object should be hash-identical after pickling.",
     )
     def test_float_stability(self, name, data):
         """
@@ -58,20 +58,18 @@ class TestStabilityCase(unittest.TestCase):
 
         self.assertEqual(data1, data2)
 
-
-
     @parameterized.expand(
-            [
-                ("recursive_list", recursive_list),
-                ("recursive_dict", recursive_dict),
-                ("mutual_recursion", mutual_recursion)
-            ])
+        [
+            ("recursive_list", recursive_list),
+            ("recursive_dict", recursive_dict),
+            ("mutual_recursion", mutual_recursion),
+        ]
+    )
     @trace(
         "R-04",
         "C-02",
-        "The copies of the recursive object should be hash-identical after pickling."
+        "The copies of the recursive object should be hash-identical after pickling.",
     )
-
     def test_recursive_stability(self, name, data):
         """
         Stability test for recursive data structures
@@ -85,13 +83,12 @@ class TestStabilityCase(unittest.TestCase):
 
         self.assertEqual(data1, data2)
 
-
     @parameterized.expand(dictionaries() + sets())
     @trace(
         "R-05",
         "COV-02",
-        "The copies of the dict and set objects should be hash-identical after pickling."
-    )    
+        "The copies of the dict and set objects should be hash-identical after pickling.",
+    )
     def test_sets_stability(self, name, data):
         """
         Tests the stability of dict and set objects by pickling two copies of the same object so as to see that their hash values are the same.

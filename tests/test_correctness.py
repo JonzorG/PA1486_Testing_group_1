@@ -2,24 +2,24 @@ import hashlib
 import math
 import pickle
 import unittest
-from utils.test_gather import FileWrite
-from parameterized import parameterized, parameterized_class
-from utils.recursive_data import (
-    recursive_list,
-    recursive_dict,
-    mutual_recursion,
-)
+
+from parameterized import parameterized
 from utils.datastructures import (
-    sets,
     dictionaries,
+    sets,
 )
+from utils.recursive_data import (
+    mutual_recursion,
+    recursive_dict,
+    recursive_list,
+)
+from utils.test_gather import FileWrite
 from utils.trace import trace
 
-class TestCorrectnessCase(unittest.TestCase):
 
+class TestCorrectnessCase(unittest.TestCase):
     def setUp(self):
         self.protocol = 4
-
 
     @parameterized.expand(
         [
@@ -28,15 +28,15 @@ class TestCorrectnessCase(unittest.TestCase):
             ("float", -0.0),
             ("float", math.nan),
             ("float", math.inf),
-            ("float", -math.inf),    
+            ("float", -math.inf),
             ("float", math.e),
-            ("float", -math.e)
+            ("float", -math.e),
         ]
     )
     @trace(
         "R-03",
         "CF-01",
-        "The unpickled hashed float object should be hash-identical to the originally hashed float object."
+        "The unpickled hashed float object should be hash-identical to the originally hashed float object.",
     )
     def test_float_correctness(self, name, data):
         """
@@ -52,18 +52,17 @@ class TestCorrectnessCase(unittest.TestCase):
         FileWrite.write_file(self, "Correctness", data, data1, data2)
         self.assertEqual(data1, data2)
 
-
-
     @parameterized.expand(
-            [
-                ("recursive_list", recursive_list),
-                ("recursive_dict", recursive_dict),
-                ("mutual_recursion", mutual_recursion)
-            ])
+        [
+            ("recursive_list", recursive_list),
+            ("recursive_dict", recursive_dict),
+            ("mutual_recursion", mutual_recursion),
+        ]
+    )
     @trace(
         "R-04",
         "CR-01",
-        "The unpickled hashed recursive object should be hash-identical to the originally hashed float object."
+        "The unpickled hashed recursive object should be hash-identical to the originally hashed float object.",
     )
     def test_recursive_correctness(self, name, data):
         """
@@ -85,7 +84,7 @@ class TestCorrectnessCase(unittest.TestCase):
     @trace(
         "R-05",
         "COV-01",
-        "The unpickled hashed dict and set objects should be hash-identical to the originally hashed float object."
+        "The unpickled hashed dict and set objects should be hash-identical to the originally hashed float object.",
     )
     def test_sets_correctness(self, name, data):
         """
@@ -95,12 +94,10 @@ class TestCorrectnessCase(unittest.TestCase):
         data2 = pickle.dumps(data, protocol=self.protocol)
         data2 = pickle.loads(data2)
         data2 = self.sha256_pickle(data2)
-        
+
         FileWrite.write_file(self, "Correctness", data, data1, data2)
 
         self.assertEqual(data1, data2)
-
-        
 
     def sha256_pickle(self, value: float, protocol: int | None = None) -> str:
         """
@@ -110,6 +107,7 @@ class TestCorrectnessCase(unittest.TestCase):
             protocol = self.protocol
         data = pickle.dumps(value, protocol=protocol)
         return hashlib.sha256(data).hexdigest()
-    
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,10 @@
 """Collects test metadata and results to generate the traceability matrix."""
+
+import json
+import unittest
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-import json
-import sys
-import unittest
-
 
 REQUIREMENTS = {
     "R-01": {"requirement": "Cross-OS Stability", "priority": "High"},
@@ -18,12 +17,13 @@ REQUIREMENTS = {
 }
 
 STATUS_PRIORITY = {
-        "Error": 4,
-        "Fail": 3,
-        "Pending": 2,
-        "Pass": 1,
-        "Skipped": 0,
-        }
+    "Error": 4,
+    "Fail": 3,
+    "Pending": 2,
+    "Pass": 1,
+    "Skipped": 0,
+}
+
 
 @dataclass
 class TestInfo:
@@ -33,13 +33,16 @@ class TestInfo:
 
 
 def resolve_status(statuses: list[str]):
-    """ Returns the highest-priority status from a list, defaulting to pending """
+    """Returns the highest-priority status from a list, defaulting to pending"""
     if not statuses:
         return "Pending"
-    return max(statuses, key=lambda s: STATUS_PRIORITY.get(s,0)) # scores each status of the tests
+    return max(
+        statuses, key=lambda s: STATUS_PRIORITY.get(s, 0)
+    )  # scores each status of the tests
 
-def load_test_outcomes(results_dir = "documents/results") -> dict[str,str]:
-    merged : dict[str,str] = {}
+
+def load_test_outcomes(results_dir="documents/results") -> dict[str, str]:
+    merged: dict[str, str] = {}
     for path in Path(results_dir).rglob("test_results.json"):
         data = json.loads(path.read_text(encoding="utf-8"))
         for test_id, status in data.items():
@@ -78,7 +81,9 @@ def group_tests_by_id(test_cases: list[TestInfo]) -> dict[str, list[TestInfo]]:
     return grouped
 
 
-def build_matrix_table(grouped_tests: dict[str, list[TestInfo]], outcomes : dict[str,str]) -> list[str]:
+def build_matrix_table(
+    grouped_tests: dict[str, list[TestInfo]], outcomes: dict[str, str]
+) -> list[str]:
     """Builds the main traceability matrix table."""
     lines = [
         "# Traceability Matrix",
@@ -103,7 +108,6 @@ def build_matrix_table(grouped_tests: dict[str, list[TestInfo]], outcomes : dict
 
             group_statuses = [outcomes.get(tc.id, "Pending") for tc in group]
             result = resolve_status(group_statuses)
-
 
             lines.append(
                 f"| {req_id} | {req_info['requirement']} | {req_info['priority']} "
@@ -147,7 +151,9 @@ def build_completeness_section(
 ) -> list[str]:
     """Builds the completeness analysis bullet list."""
     not_covered = sorted(REQUIREMENTS.keys() - test_counts.keys())
-    uncovered_str = " ".join(f"`{req}`" for req in not_covered) if not_covered else "None"
+    uncovered_str = (
+        " ".join(f"`{req}`" for req in not_covered) if not_covered else "None"
+    )
     coverage_ratio = round(len(test_counts) / len(REQUIREMENTS), ndigits=2)
 
     unverified = [
@@ -166,6 +172,7 @@ def build_completeness_section(
         f"* **Uncovered Requirements (No tests written for the requirement):** {uncovered_str}",
         f"* **Unverified / Failing Requirements:** {unverified_str}",
     ]
+
 
 def build_summary_table(
     test_counts: Counter,
@@ -186,6 +193,7 @@ def build_summary_table(
 
     return lines
 
+
 def write_out_table(output_path: str = "documents/traceability_matrix.md") -> None:
     """Collects data, builds all Markdown sections, and writes the final file."""
     test_cases = collect_traced_tests()
@@ -197,8 +205,10 @@ def write_out_table(output_path: str = "documents/traceability_matrix.md") -> No
     req_statuses = compute_requirement_statuses(test_cases, test_counts, outcomes)
 
     lines = [
-        *build_matrix_table(grouped_tests,outcomes),
-        *build_completeness_section(test_cases, grouped_tests, test_counts, req_statuses),
+        *build_matrix_table(grouped_tests, outcomes),
+        *build_completeness_section(
+            test_cases, grouped_tests, test_counts, req_statuses
+        ),
         *build_summary_table(test_counts, case_counts, req_statuses),
     ]
 

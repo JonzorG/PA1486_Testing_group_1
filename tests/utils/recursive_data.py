@@ -3,10 +3,12 @@ def recursive_list():
     data.append(data)
     return data
 
+
 def recursive_dict():
-    data = {'value': 42}
+    data = {"value": 42}
     data["self"] = data
     return data
+
 
 def mutual_recursion():
     a = [1, 2]

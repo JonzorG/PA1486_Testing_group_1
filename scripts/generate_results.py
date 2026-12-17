@@ -3,6 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
+
 class TrackingTestResult(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -26,7 +27,9 @@ class TrackingTestResult(unittest.TextTestResult):
 
 
 def main():
-    output_file = sys.argv[1] if len(sys.argv) > 1 else "documents/results/test_results.json"
+    output_file = (
+        sys.argv[1] if len(sys.argv) > 1 else "documents/results/test_results.json"
+    )
     pattern = sys.argv[2] if len(sys.argv) > 2 else "test*.py"
 
     suite = unittest.defaultTestLoader.discover(start_dir="tests", pattern=pattern)
@@ -43,5 +46,7 @@ def main():
 
     # Return non-zero exit code on failure so GitHub Actions still marks the job as failed
     sys.exit(0 if result.wasSuccessful() else 1)
+
+
 if __name__ == "__main__":
     main()

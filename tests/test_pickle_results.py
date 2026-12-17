@@ -1,9 +1,9 @@
 import unittest
 from collections import defaultdict
 
-from scripts.data_loader import group_by_type_and_id, json_data
-
 from utils.trace import trace
+
+from scripts.data_loader import group_by_type_and_id, json_data
 
 
 class TestPickleResults(unittest.TestCase):
@@ -18,7 +18,9 @@ class TestPickleResults(unittest.TestCase):
     def setUpClass(cls):
         data = json_data()
         if not data:
-            raise AssertionError("No pickle_results_*.json file found in documents/results")
+            raise AssertionError(
+                "No pickle_results_*.json file found in documents/results"
+            )
         cls.grouped = group_by_type_and_id(data)
 
     @trace("R-01", "CO-01", "The hash should not change over different OS")

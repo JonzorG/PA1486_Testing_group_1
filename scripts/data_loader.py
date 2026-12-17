@@ -7,9 +7,9 @@ DOCUMENTS_DIR = Path(__file__).resolve().parents[1] / "documents"
 
 def json_data():
     """Load and parse a JSON file from the documents directory."""
-    results_dir = DOCUMENTS_DIR / "results" 
-    files : list[dict] = [] 
-    for path in sorted(Path(results_dir).rglob(pattern = "pickle_results_*.json")):
+    results_dir = DOCUMENTS_DIR / "results"
+    files: list[dict] = []
+    for path in sorted(Path(results_dir).rglob(pattern="pickle_results_*.json")):
         with open(path, "r", encoding="utf-8") as file:
             files.extend(json.load(file))
     return files

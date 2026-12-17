@@ -30,7 +30,8 @@ class TestCorrectnessCase(unittest.TestCase):
             ("float", math.inf),
             ("float", -math.inf),    
             ("float", math.e),
-            ("float", -math.e)
+            ("float", -math.e),
+            ("float", 3.14159265358979323)
         ]
     )
     @trace(
@@ -138,6 +139,7 @@ class TestCorrectnessCase(unittest.TestCase):
     
             FileWrite.write_file(self, "Correctness", data, data1, data2)
             self.assertEqual(data1, data2)
-            
+    
+
 if __name__ == "__main__":
     unittest.main()

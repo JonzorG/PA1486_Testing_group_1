@@ -325,6 +325,1168 @@
                 "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
                 "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
                 "Passed": true
+            },
+            {
+                "Id": 46,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 47,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 48,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 49,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 50,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 51,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 52,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 53,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 54,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 55,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 56,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 57,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 58,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 59,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 60,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 61,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 62,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 63,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 64,
+                "Input": "{'c', 'b', 'a'}",
+                "Hash1": "3043a04a67d5916b6594af2799847831b338f960206ea0ef7f2f52fea70fc8ed",
+                "Hash2": "5d9a494512fb4b04f5eeaa34ff5e66b16861d618ec9ae6423a5fc0dc41df63fb",
+                "Passed": false
+            },
+            {
+                "Id": 65,
+                "Input": "{1, 3.14, 'a'}",
+                "Hash1": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Hash2": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Passed": true
+            },
+            {
+                "Id": 66,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 67,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 68,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
+            },
+            {
+                "Id": 69,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 70,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 71,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 72,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 73,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 74,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 75,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 76,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 77,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 78,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 79,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 80,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 81,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 82,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 83,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 84,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 85,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 86,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 87,
+                "Input": "{'b', 'a', 'c'}",
+                "Hash1": "f4790729aa1ed5ec11ac9f917ac57585b188ad723dfc870e902852e9ec9b8807",
+                "Hash2": "f4790729aa1ed5ec11ac9f917ac57585b188ad723dfc870e902852e9ec9b8807",
+                "Passed": true
+            },
+            {
+                "Id": 88,
+                "Input": "{1, 'a', 3.14}",
+                "Hash1": "0e25ca62f2f8b548b45a8134eaeb2a305fc6ce3ad6cd069b53d1981ef5642a34",
+                "Hash2": "0e25ca62f2f8b548b45a8134eaeb2a305fc6ce3ad6cd069b53d1981ef5642a34",
+                "Passed": true
+            },
+            {
+                "Id": 89,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 90,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 91,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
+            },
+            {
+                "Id": 92,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 93,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 94,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 95,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 96,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 97,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 98,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 99,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 100,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 101,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 102,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 103,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 104,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 105,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 106,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 107,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 108,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 109,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 110,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 111,
+                "Input": "{'a', 'b', 'c'}",
+                "Hash1": "d4a6fe349a99f291d3a8046d7836d6f4bdef28211a18cae20dce8c3da510ddf9",
+                "Hash2": "d4a6fe349a99f291d3a8046d7836d6f4bdef28211a18cae20dce8c3da510ddf9",
+                "Passed": true
+            },
+            {
+                "Id": 112,
+                "Input": "{'a', 1, 3.14}",
+                "Hash1": "bda99ff846c28cb8fa1136dbfdbaf0c4e4ad4b45a1635b52afc58d5be7873174",
+                "Hash2": "bda99ff846c28cb8fa1136dbfdbaf0c4e4ad4b45a1635b52afc58d5be7873174",
+                "Passed": true
+            },
+            {
+                "Id": 113,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 114,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 115,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
+            },
+            {
+                "Id": 116,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 117,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 118,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 119,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 120,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 121,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 122,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 123,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 124,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 125,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 126,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 127,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 128,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 129,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 130,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 131,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 132,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 133,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 134,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 135,
+                "Input": "{'c', 'b', 'a'}",
+                "Hash1": "3043a04a67d5916b6594af2799847831b338f960206ea0ef7f2f52fea70fc8ed",
+                "Hash2": "3043a04a67d5916b6594af2799847831b338f960206ea0ef7f2f52fea70fc8ed",
+                "Passed": true
+            },
+            {
+                "Id": 136,
+                "Input": "{1, 3.14, 'a'}",
+                "Hash1": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Hash2": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Passed": true
+            },
+            {
+                "Id": 137,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 138,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 139,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
+            },
+            {
+                "Id": 140,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 141,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 142,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 143,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 144,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 145,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 146,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 147,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 148,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 149,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 150,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 151,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 152,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 153,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 154,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 155,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 156,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 157,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 158,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 159,
+                "Input": "{'b', 'c', 'a'}",
+                "Hash1": "d483384ea7cd82dd50e50a96bf091b72e51248e1d999707863b4c9599d602b87",
+                "Hash2": "d483384ea7cd82dd50e50a96bf091b72e51248e1d999707863b4c9599d602b87",
+                "Passed": true
+            },
+            {
+                "Id": 160,
+                "Input": "{1, 3.14, 'a'}",
+                "Hash1": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Hash2": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Passed": true
+            },
+            {
+                "Id": 161,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 162,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 163,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
+            },
+            {
+                "Id": 164,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 165,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 166,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 167,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 168,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 169,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 170,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 171,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 172,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 173,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 174,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 175,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 176,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 177,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 178,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 179,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 180,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 181,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 182,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 183,
+                "Input": "{'b', 'a', 'c'}",
+                "Hash1": "f4790729aa1ed5ec11ac9f917ac57585b188ad723dfc870e902852e9ec9b8807",
+                "Hash2": "d4a6fe349a99f291d3a8046d7836d6f4bdef28211a18cae20dce8c3da510ddf9",
+                "Passed": false
+            },
+            {
+                "Id": 184,
+                "Input": "{1, 3.14, 'a'}",
+                "Hash1": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Hash2": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Passed": true
+            },
+            {
+                "Id": 185,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 186,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 187,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
+            },
+            {
+                "Id": 188,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 189,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 190,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 191,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 192,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 193,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 194,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 195,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 196,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 197,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 198,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 199,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 200,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 201,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 202,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 203,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 204,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 205,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 206,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 207,
+                "Input": "{'b', 'a', 'c'}",
+                "Hash1": "f4790729aa1ed5ec11ac9f917ac57585b188ad723dfc870e902852e9ec9b8807",
+                "Hash2": "f4790729aa1ed5ec11ac9f917ac57585b188ad723dfc870e902852e9ec9b8807",
+                "Passed": true
+            },
+            {
+                "Id": 208,
+                "Input": "{1, 3.14, 'a'}",
+                "Hash1": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Hash2": "1f837faf39c26699bdafbf888f5e6ab3637e3805d7a5b67f2c996a0adfcf6d39",
+                "Passed": true
+            },
+            {
+                "Id": 209,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 210,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 211,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
             }
         ]
     }

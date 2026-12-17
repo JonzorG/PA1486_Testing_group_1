@@ -118,6 +118,10 @@ class TestCorrectnessCase(unittest.TestCase):
                 ("string", "Hello World"),
                 ("string", "!%&/()=?"),
                 ("string", "中文测试"),
+                ("string",""),
+                ("string", ''),
+                ("string","مرحبا بالعالم"),
+                ("string", "שלום עולם")
             ]
         )
     @trace(
@@ -128,7 +132,8 @@ class TestCorrectnessCase(unittest.TestCase):
     
     def test_string_correctness(self, name, data):
             """
-            Method that checks the correctness of pickle on string objects
+            Method that checks the correctness of pickle on different types of string objects, such as empty strings, 
+            special characters, different alphabets etc.
             """
     
             data1 = self.sha256_pickle(data)

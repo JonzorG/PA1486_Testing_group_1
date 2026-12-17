@@ -113,5 +113,32 @@ class TestStabilityCase(unittest.TestCase):
         return hashlib.sha256(data).hexdigest()
 
 
+    @parameterized.expand(
+        [
+            ("string", "Hello World"),
+            ("string", "!%&/()=?"),
+            ("string", "中文测试"),
+            ("string",""),
+            ("string", ''),
+            ("string","مرحبا بالعالم"),
+            ("string", "שלום עולם")
+        ]
+    )
+    @trace(
+            "R-04",
+            "CC-04",
+            "The pickled hashed strings should be hash-identical to eachother."
+        )
+    def test_string_stability(self, name, data):
+            """
+            Method that checks the stability of pickle on string objects.
+            """
+            data1 = self.sha256_pickle(data)
+            data2 = self.sha256_pickle(data)
+    
+            FileWrite.write_file(self, "Stability", data, data1, data2)
+    
+            self.assertEqual(data1, data2)
+
 if __name__ == "__main__":
     unittest.main()

@@ -30,7 +30,8 @@ class TestCorrectnessCase(unittest.TestCase):
             ("float", math.inf),
             ("float", -math.inf),    
             ("float", math.e),
-            ("float", -math.e)
+            ("float", -math.e),
+            ("float", 3.14159265358979323)
         ]
     )
     @trace(
@@ -111,5 +112,39 @@ class TestCorrectnessCase(unittest.TestCase):
         data = pickle.dumps(value, protocol=protocol)
         return hashlib.sha256(data).hexdigest()
     
+    
+    @parameterized.expand(
+            [
+                ("string", "Hello World"),
+                ("string", "!%&/()=?"),
+                ("string", "中文测试"),
+                ("string",""),
+                ("string", ''),
+                ("string","مرحبا بالعالم"),
+                ("string", "שלום עולם")
+            ]
+        )
+    @trace(
+        "R-03",
+        "CC-04",
+        "The pickled hashed strings should be hash-identical to eachother."
+    )
+    
+    def test_string_correctness(self, name, data):
+            """
+            Method that checks the correctness of pickle on different types of string objects, such as empty strings, 
+            special characters, different alphabets etc.
+            """
+    
+            data1 = self.sha256_pickle(data)
+    
+            data2 = pickle.dumps(data, protocol=self.protocol)
+            data2 = pickle.loads(data2)
+            data2 = self.sha256_pickle(data2)
+    
+            FileWrite.write_file(self, "Correctness", data, data1, data2)
+            self.assertEqual(data1, data2)
+    
+
 if __name__ == "__main__":
     unittest.main()

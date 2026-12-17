@@ -1867,5 +1867,201 @@
                 "Passed": true
             }
         ]
+    },
+    {
+        "OS": "Darwin",
+        "Python_version": "3.14.3",
+        "Test_type": "Stability",
+        "Tests": [
+            {
+                "Id": 0,
+                "Input": "3.141592653589793",
+                "Hash1": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Hash2": "49e615f47a1b1af6a7d7d617d96e84c2bab235ea8fab89deb8607caa95d157da",
+                "Passed": true
+            },
+            {
+                "Id": 1,
+                "Input": "0.0",
+                "Hash1": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Hash2": "cc976f3dfbf8f2c3a3ab3d8859ace71ce6548064dcfa9de3752ab6ea649f69ed",
+                "Passed": true
+            },
+            {
+                "Id": 2,
+                "Input": "-0.0",
+                "Hash1": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Hash2": "7a16207b7902ce9558ba73dc0803d7c52d948fd4ab1fb3cd78131498db37a144",
+                "Passed": true
+            },
+            {
+                "Id": 3,
+                "Input": "nan",
+                "Hash1": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Hash2": "3d9d4af6ee01677bd51d3efb4dca6c1339ae8b2a73102f65990a6cbd7625eba9",
+                "Passed": true
+            },
+            {
+                "Id": 4,
+                "Input": "inf",
+                "Hash1": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Hash2": "1b51ffe28645d16d1d34475071eef737ef4c1ea09eb443761da2d75821bf3398",
+                "Passed": true
+            },
+            {
+                "Id": 5,
+                "Input": "-inf",
+                "Hash1": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Hash2": "6f5e2cc472d247afe9caf8b0f6a765d70826525e777deb031d6331942675c003",
+                "Passed": true
+            },
+            {
+                "Id": 6,
+                "Input": "2.718281828459045",
+                "Hash1": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Hash2": "9b58dbca52e462bc293b8640b505aad8df4fd19e2969a4524a16bb95a49c3067",
+                "Passed": true
+            },
+            {
+                "Id": 7,
+                "Input": "-2.718281828459045",
+                "Hash1": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Hash2": "677e418106edf52028439ba3dc7e8c216df0f024e646cab8032158fa03a19af2",
+                "Passed": true
+            },
+            {
+                "Id": 8,
+                "Input": "[1, 2, 3, [...]]",
+                "Hash1": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Hash2": "d9b3c4d1793280c778e6e9d4f3e6a5fc7f84864d081c8fd4c2cb597536d5dc82",
+                "Passed": true
+            },
+            {
+                "Id": 9,
+                "Input": "{'value': 42, 'self': {...}}",
+                "Hash1": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Hash2": "1b16ff562515eac2e8e998ecc3d3da7a436e6eb361bdee5e8e06d80811a4637c",
+                "Passed": true
+            },
+            {
+                "Id": 10,
+                "Input": "[1, 2, [3, 4, [...]]]",
+                "Hash1": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Hash2": "07e91b2315a826b39ca0f6d047de53ae45531e0c11e5540be3d8d204b6650850",
+                "Passed": true
+            },
+            {
+                "Id": 11,
+                "Input": "{}",
+                "Hash1": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Hash2": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+                "Passed": true
+            },
+            {
+                "Id": 12,
+                "Input": "{1: 2, 3: 4}",
+                "Hash1": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Hash2": "c77f6065598881b9a130310ac9e0ad036ce4e7393b51599808f2b69d1fc24dfc",
+                "Passed": true
+            },
+            {
+                "Id": 13,
+                "Input": "{'a': 'b', 'c': 'd'}",
+                "Hash1": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Hash2": "e14ce4003274511da4eb71f9a88a39924989900e1fd89feb1b891ecaedf5f396",
+                "Passed": true
+            },
+            {
+                "Id": 14,
+                "Input": "{'a': 1, 2: 'b'}",
+                "Hash1": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Hash2": "d3809571e2e9e95d6afdb922423809b3c49ccf4724813fcb8237fde8bfcad38f",
+                "Passed": true
+            },
+            {
+                "Id": 15,
+                "Input": "{'a': {'b': 1}}",
+                "Hash1": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Hash2": "d1558f34655dc7f56393c64a1bed2fee7abe01f074d31dfcb84cbf5a1c117d78",
+                "Passed": true
+            },
+            {
+                "Id": 16,
+                "Input": "set()",
+                "Hash1": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Hash2": "bea826fb2bda1fb34703d8f0f8cff70a6d3c36fc695d3cb044acc1da6c36b429",
+                "Passed": true
+            },
+            {
+                "Id": 17,
+                "Input": "{1, 2, 3}",
+                "Hash1": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Hash2": "844e80e1f1ffaba7019345c229a5b8599bdb348864e993f1cbdc2962ce8e23ce",
+                "Passed": true
+            },
+            {
+                "Id": 18,
+                "Input": "{'a', 'c', 'b'}",
+                "Hash1": "949310ad2c8d42a073073347d57fd922735843d057a569759727fd3120f156bf",
+                "Hash2": "949310ad2c8d42a073073347d57fd922735843d057a569759727fd3120f156bf",
+                "Passed": true
+            },
+            {
+                "Id": 19,
+                "Input": "{'a', 1, 3.14}",
+                "Hash1": "bda99ff846c28cb8fa1136dbfdbaf0c4e4ad4b45a1635b52afc58d5be7873174",
+                "Hash2": "bda99ff846c28cb8fa1136dbfdbaf0c4e4ad4b45a1635b52afc58d5be7873174",
+                "Passed": true
+            },
+            {
+                "Id": 20,
+                "Input": "Hello World",
+                "Hash1": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Hash2": "41d1fc8169cfc0773ec9d60f88eb1d416d61a5d26adc43d78bf8a236346574df",
+                "Passed": true
+            },
+            {
+                "Id": 21,
+                "Input": "!%&/()=?",
+                "Hash1": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Hash2": "02d0b0678d0131493f067368baa06346d7e06bf03c5976fd8de66a763908bee5",
+                "Passed": true
+            },
+            {
+                "Id": 22,
+                "Input": "\u4e2d\u6587\u6d4b\u8bd5",
+                "Hash1": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Hash2": "b881455131a51c14ee6285396038cda39927c3a751ce12a1d6d9e2fa8c94ac77",
+                "Passed": true
+            },
+            {
+                "Id": 23,
+                "Input": "",
+                "Hash1": "8e2a8bd996c29b99c909664ee51eb5ee3b2358306a4269d5b69dd99075e6dd85",
+                "Hash2": "8e2a8bd996c29b99c909664ee51eb5ee3b2358306a4269d5b69dd99075e6dd85",
+                "Passed": true
+            },
+            {
+                "Id": 24,
+                "Input": "",
+                "Hash1": "8e2a8bd996c29b99c909664ee51eb5ee3b2358306a4269d5b69dd99075e6dd85",
+                "Hash2": "8e2a8bd996c29b99c909664ee51eb5ee3b2358306a4269d5b69dd99075e6dd85",
+                "Passed": true
+            },
+            {
+                "Id": 25,
+                "Input": "\u0645\u0631\u062d\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645",
+                "Hash1": "1658bdea0831fcff9ac68e7fc439c434c960ac999f167c81f6d6a067c3b02dd5",
+                "Hash2": "1658bdea0831fcff9ac68e7fc439c434c960ac999f167c81f6d6a067c3b02dd5",
+                "Passed": true
+            },
+            {
+                "Id": 26,
+                "Input": "\u05e9\u05dc\u05d5\u05dd \u05e2\u05d5\u05dc\u05dd",
+                "Hash1": "cfab3fff6fbadc8ad415926d84246c7a9e9ad46dfc0a9a909793e58a3518cfd2",
+                "Hash2": "cfab3fff6fbadc8ad415926d84246c7a9e9ad46dfc0a9a909793e58a3518cfd2",
+                "Passed": true
+            }
+        ]
     }
 ]

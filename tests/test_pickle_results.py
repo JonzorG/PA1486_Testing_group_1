@@ -1,9 +1,9 @@
 import unittest
 from collections import defaultdict
 
-from scripts.data_loader import group_by_type_and_id, json_data
-
 from utils.trace import trace
+
+from scripts.data_loader import group_by_type_and_id, json_data
 
 
 class TestPickleResults(unittest.TestCase):

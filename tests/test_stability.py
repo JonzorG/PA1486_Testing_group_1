@@ -2,17 +2,18 @@ import hashlib
 import math
 import pickle
 import unittest
-from utils.recursive_data import (
-    recursive_list,
-    recursive_dict,
-    mutual_recursion,
-)
+
+from parameterized import parameterized
 from utils.datastructures import (
-    sets,
     dictionaries,
+    sets,
+)
+from utils.recursive_data import (
+    mutual_recursion,
+    recursive_dict,
+    recursive_list,
 )
 from utils.test_gather import FileWrite
-from parameterized import parameterized, parameterized_class
 from utils.trace import trace
 
 

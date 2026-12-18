@@ -3,6 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 
+
 class TrackingTestResult(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

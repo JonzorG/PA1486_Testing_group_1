@@ -1,11 +1,9 @@
 """Collects test metadata and results to generate the traceability matrix."""
+import json
+import unittest
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-import json
-import sys
-import unittest
-
 
 REQUIREMENTS = {
     "R-01": {"requirement": "Cross-OS Stability", "priority": "High"},

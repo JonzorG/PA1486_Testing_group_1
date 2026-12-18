@@ -2,7 +2,8 @@ import json
 import platform
 from pathlib import Path
 
-class FileWrite():
+
+class FileWrite:
     def write_file(self, test_type, data, data1, data2) -> None:
         os_name = platform.system().lower()  
         py_version = platform.python_version()

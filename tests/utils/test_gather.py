@@ -4,19 +4,25 @@ from pathlib import Path
 
 
 class FileWrite:
+    """Handles storage of pickle test results in JSON format."""
+
     def write_file(self, test_type, data, data1, data2) -> None:
+        """Store the results for the current execution environment"""
         os_name = platform.system().lower()  
         py_version = platform.python_version()
+
         path_to_results = Path("documents/results")/f"pickle_results_{os_name}_{py_version}.json"
         Path(path_to_results).parent.mkdir(parents=True, exist_ok=True)
-        # Check if file exists
+
+        # Load existing test results if the file exists.
         if Path(path_to_results).exists():
             with open(path_to_results, "r", encoding="utf-8") as file:
                 results = json.load(file)
         else:
             results = []
 
-        # Check if combination of OS, Python version and test type already exists. 
+        # Find an existing entry matching the execution environment
+        # and test type.
         for entry in results:
             if (
                 entry["OS"] == platform.system()
@@ -26,6 +32,7 @@ class FileWrite:
                 break
 
         else:
+            # Create an entry if no matching entry was found.
             entry = {
                 "OS": platform.system(),
                 "Python_version": platform.python_version(),
@@ -44,5 +51,6 @@ class FileWrite:
             "Passed": data1 == data2
         })
 
+        # Write the updated results to the JSON file.
         with open(path_to_results, "w", encoding="utf-8") as file:
             json.dump(results, file, indent=4)

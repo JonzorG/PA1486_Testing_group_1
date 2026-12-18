@@ -128,7 +128,7 @@ class TestStabilityCase(unittest.TestCase):
     )
     @trace(
             "R-04",
-            "CC-04",
+            "CS-04",
             "The pickled hashed strings should be hash-identical to eachother."
         )
     def test_string_stability(self, name, data):
